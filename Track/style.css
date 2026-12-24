@@ -1,0 +1,1142 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: #eeeeee;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 35px 28px;
+}
+
+/* EN-TÊTE */
+
+.app-header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.app-header h1 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  margin-bottom: 10px;
+}
+
+#current-date {
+  color: #777777;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* SECTIONS */
+
+.section {
+  margin-bottom: 45px;
+}
+
+.section h2 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 22px;
+}
+
+/* PANNEAUX */
+
+.panel {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+/* PIED DE PAGE */
+
+footer {
+  color: #555555;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-top: 60px;
+  padding-bottom: 20px;
+}
+
+/* ADAPTATION MOBILE */
+
+@media (max-width: 600px) {
+  .app {
+    padding: 30px 18px;
+  }
+
+  .app-header {
+    margin-bottom: 42px;
+  }
+
+  .app-header h1 {
+    font-size: 29px;
+  }
+
+  .section {
+    margin-bottom: 38px;
+  }
+
+  .section h2 {
+    font-size: 16px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
+
+/* -------------------------
+   TÂCHES
+------------------------- */
+
+#task-list {
+  margin-bottom: 18px;
+}
+
+.task-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #292929;
+}
+
+.task-main {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.task-title {
+  flex: 1;
+  font-size: 14px;
+}
+
+.completed-task {
+  color: #777;
+  text-decoration: line-through;
+}
+
+input[type="checkbox"] {
+  accent-color: #aaaaaa;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+#add-task-button {
+  width: 40px;
+  height: 40px;
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 9px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+#add-task-button:hover {
+  background: #333;
+}
+
+#task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+#task-form.hidden {
+  display: none;
+}
+
+#task-input,
+.subtask-input {
+  width: 100%;
+  background: #111;
+  color: white;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+#task-input::placeholder,
+.subtask-input::placeholder {
+  color: #777;
+}
+
+.subtask-form-heading {
+  color: #ddd;
+  font-size: 13px;
+}
+
+#add-subtask-button,
+.validate-task-button {
+  align-self: flex-start;
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+#add-subtask-button.hidden {
+  display: none;
+}
+
+.subtask-list {
+  margin: 12px 0 0 30px;
+  padding-left: 14px;
+  border-left: 1px solid #333;
+}
+
+.subtask-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  color: #999;
+  font-size: 12px;
+}
+
+.delete-habit {
+  background: transparent;
+  border: none;
+  color: #777;
+  font-size: 21px;
+  cursor: pointer;
+  margin-left: 12px;
+}
+
+.subtask-details {
+  margin: 12px 0 0 30px;
+}
+
+.subtask-details summary {
+  color: #777;
+  font-size: 12px;
+  cursor: pointer;
+  list-style: none;
+  padding: 5px 0;
+}
+
+.subtask-details summary:hover {
+  color: #ddd;
+}
+
+.subtask-details summary::before {
+  content: "+ ";
+  color: #aaa;
+}
+
+.subtask-details[open] summary::before {
+  content: "− ";
+}
+
+
+/* -------------------------
+   HABITUDES
+------------------------- */
+
+.habit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px 24px;
+  align-items: center;
+  column-gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #292929;
+  font-size: 14px;
+}
+
+.habit:last-child {
+  border-bottom: none;
+}
+
+.habit span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.habit input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  justify-self: center;
+  margin: 0;
+  accent-color: #a56aff;
+  cursor: pointer;
+}
+
+.add-habit-area {
+  margin-top: 18px;
+}
+
+#add-habit-button {
+  width: 40px;
+  height: 40px;
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 9px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+#habit-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#habit-form.hidden {
+  display: none;
+}
+
+#habit-input {
+  flex: 1;
+  min-width: 0;
+  background: #111;
+  color: white;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+#habit-form button {
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+/* -------------------------
+   PROGRESSION
+------------------------- */
+
+.progress-summary p {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.progress-summary h3 {
+  font-size: 36px;
+  font-weight: 500;
+  margin: 10px 0 5px;
+}
+
+.progress-summary span {
+  color: #777;
+  font-size: 12px;
+}
+
+.progress-chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 12px;
+  height: 150px;
+  margin-top: 30px;
+}
+
+.progress-day {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.progress-value {
+  color: #888;
+  font-size: 10px;
+}
+
+.progress-bar-container {
+  width: 100%;
+  max-width: 32px;
+  height: 95px;
+  background: #222;
+  border-radius: 5px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 100%;
+  min-height: 0;
+  background: #999;
+  border-radius: 5px;
+  transition: height 0.3s ease;
+}
+
+.progress-label {
+  color: #777;
+  font-size: 11px;
+}
+/* OBJECTIFS */
+
+#goal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.goal-card {
+  background: #191919;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.goal-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.goal-card-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.goal-deadline {
+  color: #777;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.goal-description {
+  color: #888;
+  font-size: 12px;
+  margin-top: 9px;
+}
+
+.goal-progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+.goal-percentage {
+  color: #ddd;
+}
+
+.goal-progress-bar {
+  height: 5px;
+  background: #303030;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 9px;
+}
+
+.goal-progress-fill {
+  height: 100%;
+  background: #aaa;
+  border-radius: 10px;
+}
+
+.goal-stages-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #303030;
+  color: #999;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#add-goal-button {
+  width: 40px;
+  height: 40px;
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 9px;
+  font-size: 24px;
+  cursor: pointer;
+}
+/* CHAMPS DES OBJECTIFS */
+
+#goal-form input,
+#goal-form textarea {
+  width: 100%;
+  background: #111;
+  color: #eee;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+#goal-form input::placeholder,
+#goal-form textarea::placeholder {
+  color: #777;
+}
+
+#goal-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+#goal-form label {
+  color: #999;
+  font-size: 12px;
+}
+
+.goal-stage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  color: #bbb;
+  font-size: 13px;
+}
+
+.goal-stage input {
+  accent-color: #aaa;
+}
+
+.add-stage-button {
+  background: #222;
+  color: #ddd;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+#goal-form.hidden {
+  display: none;
+}
+/* BOUTON FOCUS */
+
+.focus-entry {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -30px;
+  margin-bottom: 30px;
+}
+
+#open-focus-button {
+  background: #171020;
+  color: #c7a6ff;
+  border: 1px solid #925cff;
+  border-radius: 10px;
+  padding: 13px 27px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  cursor: pointer;
+  box-shadow:
+    0 0 8px #925cff66,
+    inset 0 0 8px #925cff22;
+  transition: 0.2s ease;
+}
+
+#open-focus-button:hover {
+  background: #251638;
+  box-shadow:
+    0 0 12px #925cff,
+    0 0 25px #925cff66;
+}
+
+/* BOUTON RETOUR */
+
+#back-to-dashboard {
+  background: #171020;
+  color: #c7a6ff;
+  border: 1px solid #925cff;
+  border-radius: 9px;
+  padding: 11px 20px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 9px #925cff66;
+  margin-bottom: 30px;
+}
+
+#back-to-dashboard:hover {
+  box-shadow: 0 0 18px #925cff;
+}
+
+/* AFFICHAGE DES PAGES */
+
+.hidden {
+  display: none !important;
+}
+/* =========================
+   FOCUS — SESSION ACTIVE
+========================= */
+
+.active-focus-card {
+  background: linear-gradient(145deg, #17141f, #101010 75%);
+  border: 1px solid #49336b;
+  border-radius: 16px;
+  padding: 26px;
+  margin-bottom: 25px;
+  box-shadow:
+    0 0 12px #925cff22,
+    inset 0 0 18px #925cff08;
+}
+
+.focus-label {
+  color: #b68aff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.focus-subject {
+  color: #f0e8ff;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 9px;
+}
+
+.focus-duration {
+  color: #a58acb;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.focus-description {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.focus-action-list {
+  border-top: 1px solid #30263d;
+  padding-top: 14px;
+}
+
+.focus-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  color: #d0c8dc;
+  font-size: 13px;
+  border-bottom: 1px solid #24202b;
+  cursor: pointer;
+}
+
+.focus-action:last-child {
+  border-bottom: none;
+}
+
+.focus-action input {
+  width: 17px;
+  height: 17px;
+  accent-color: #a56aff;
+  cursor: pointer;
+}
+
+.focus-action input:checked + span {
+  color: #777;
+  text-decoration: line-through;
+}
+/* CENTRAGE DE LA SESSION */
+
+.active-focus-card {
+  text-align: center;
+}
+
+.focus-label {
+  text-align: center;
+}
+
+.focus-subject {
+  text-align: center;
+}
+
+.focus-duration {
+  text-align: center;
+}
+
+.focus-description {
+  text-align: center;
+}
+
+.focus-action-list {
+  text-align: left;
+}
+
+.focus-action {
+  justify-content: flex-start;
+}
+/* BOUTON NOUVELLE SESSION */
+
+#add-session-button {
+  display: block;
+  margin: 25px auto;
+  background: #171020;
+  color: #c7a6ff;
+  border: 1px solid #925cff;
+  border-radius: 10px;
+  padding: 14px 28px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow:
+    0 0 8px #925cff66,
+    inset 0 0 8px #925cff22;
+  transition: 0.2s ease;
+}
+
+#add-session-button:hover {
+  background: #251638;
+  box-shadow:
+    0 0 12px #925cff,
+    0 0 25px #925cff66;
+  transform: translateY(-2px);
+}
+.focus-timer {
+  color: #c7a6ff;
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin: 20px 0;
+  text-shadow: 0 0 12px #925cff66;
+  font-variant-numeric: tabular-nums;
+}
+/* CHAMPS DU FORMULAIRE FOCUS */
+#session-form input,
+#session-form textarea {
+  display: block;
+  width: 100%;
+  background: #101010;
+  color: #eeeeee;
+  border: 1px solid #383044;
+  border-radius: 8px;
+  padding: 13px 15px;
+  margin: 12px 0;
+  font-size: 14px;
+  outline: none;
+  transition: .2s ease;
+}
+
+#session-form input:focus,
+#session-form textarea:focus {
+  border-color: #925cff;
+  box-shadow: 0 0 8px #925cff55;
+}
+
+#session-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#session-form input::placeholder,
+#session-form textarea::placeholder {
+  color: #777;
+}
+
+#session-form label {
+  display: block;
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 15px;
+}
+.session-action-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.session-action-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.delete-session-action {
+  background: transparent;
+  color: #a78acb;
+  border: 1px solid #49336b;
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.delete-session-action:hover {
+  color: #fff;
+  border-color: #925cff;
+  box-shadow: 0 0 8px #925cff66;
+}
+#add-session-action {
+  display: block;
+  margin: 15px auto 20px;
+  background: #171020;
+  color: #c7a6ff;
+  border: 1px solid #925cff;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s ease;
+  box-shadow: 0 0 7px #925cff44;
+}
+
+#add-session-action:hover {
+  background: #251638;
+  box-shadow: 0 0 12px #925cff, 0 0 20px #925cff66;
+  transform: translateY(-2px);
+}
+#session-form button[type="submit"] {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  background: #171020;
+  color: #c7a6ff;
+  border: 1px solid #925cff;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .2s ease;
+  box-shadow: 0 0 8px #925cff55;
+}
+
+#session-form button[type="submit"]:hover {
+  background: #251638;
+  box-shadow: 0 0 12px #925cff, 0 0 25px #925cff66;
+  transform: translateY(-2px);
+}
+.focus-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.focus-controls button {
+  background: #171020;
+  color: #c7a6ff;
+  border: 1px solid #925cff;
+  border-radius: 8px;
+  padding: 11px 22px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.focus-controls button:hover {
+  background: #251638;
+  box-shadow: 0 0 12px #925cff88;
+}
+.focus-summary {
+  text-align: center;
+  margin-top: 25px;
+  border-color: #49336b;
+  box-shadow: 0 0 12px #925cff22;
+}
+
+.summary-time {
+  color: #c7a6ff;
+  font-size: 30px;
+  font-weight: 600;
+  margin: 20px 0 12px;
+  text-shadow: 0 0 10px #925cff66;
+}
+
+.summary-actions {
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+#close-focus-summary {
+  background: #171020;
+  color: #c7a6ff;
+  border: 1px solid #925cff;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+#close-focus-summary:hover {
+  background: #251638;
+  box-shadow: 0 0 12px #925cff88;
+}
+/* STATISTIQUES FOCUS */
+
+#focus-statistics {
+  margin-top: 40px;
+}
+
+.focus-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.focus-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.focus-stat-card {
+  background: #151515;
+  border: 1px solid #30263d;
+  border-radius: 12px;
+  padding: 22px 15px;
+  text-align: center;
+}
+
+.focus-stat-value {
+  color: #c7a6ff;
+  font-size: 25px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-shadow: 0 0 10px #925cff44;
+}
+
+.focus-stat-label {
+  color: #888;
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+/* GRAPHIQUE HEBDOMADAIRE */
+
+#focus-weekly-chart {
+  margin-top: 40px;
+  margin-bottom: 35px;
+}
+
+#focus-chart-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  align-items: end;
+  height: 180px;
+  padding: 20px 10px 0;
+  background: #111;
+  border: 1px solid #30263d;
+  border-radius: 12px;
+}
+
+.focus-chart-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 8px;
+}
+
+.focus-chart-value {
+  color: #aaa;
+  font-size: 10px;
+}
+
+.focus-chart-bar-container {
+  width: 100%;
+  height: 100px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.focus-chart-bar {
+  width: 100%;
+  min-height: 3px;
+  background: #6942a0;
+  border-radius: 5px 5px 0 0;
+  transition: height .3s ease;
+}
+
+.focus-chart-day.today .focus-chart-bar {
+  background: #b68aff;
+  box-shadow: 0 0 12px #925cff66;
+}
+
+.focus-chart-label {
+  color: #777;
+  font-size: 10px;
+  padding-bottom: 10px;
+}
+
+.focus-chart-day.today .focus-chart-label {
+  color: #c7a6ff;
+}
+#focus-chart-total {
+  color: #c7a6ff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  margin-bottom: 12px;
+}
+/* DÉTAIL D'UNE JOURNÉE */
+
+#focus-day-details {
+  margin-top: 15px;
+  padding: 18px;
+  background: #151515;
+  border: 1px solid #49336b;
+  border-radius: 12px;
+}
+
+.focus-detail-title {
+  color: #c7a6ff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.focus-detail-session {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #30263d;
+  font-size: 12px;
+}
+
+.focus-detail-session:last-child {
+  border-bottom: none;
+}
+
+.focus-detail-subject {
+  color: #eee;
+}
+
+.focus-detail-duration {
+  color: #b68aff;
+  white-space: nowrap;
+}
+
+/* -------------------------
+   VERSION MOBILE
+------------------------- */
+
+@media (max-width: 600px) {
+
+  .app {
+    width: 100%;
+    padding: 25px 16px;
+  }
+
+  .app-header {
+    margin-bottom: 38px;
+  }
+
+  .app-header h1 {
+    font-size: 27px;
+  }
+
+  .section {
+    margin-bottom: 35px;
+  }
+
+  .section h2 {
+    font-size: 15px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  /* Habitudes */
+  .habit {
+    grid-template-columns: minmax(0, 1fr) 24px 24px;
+    column-gap: 8px;
+    font-size: 13px;
+  }
+
+  /* Bouton FOCUS */
+  .focus-entry {
+    margin-top: -15px;
+  }
+
+  /* Formulaires */
+  #task-form,
+  #habit-form,
+  #session-form {
+    max-width: 100%;
+  }
+
+  input,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+
+  /* Statistiques FOCUS */
+  .focus-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .focus-stat-card {
+    padding: 17px 10px;
+  }
+
+  .focus-stat-value {
+    font-size: 21px;
+  }
+
+  /* Graphique hebdomadaire */
+  #focus-chart-bars {
+    gap: 5px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .focus-chart-label {
+    font-size: 9px;
+  }
+
+  /* Carte de session */
+  .active-focus-card {
+    padding: 19px 14px;
+  }
+
+  .focus-subject {
+    font-size: 21px;
+  }
+
+}

@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRACK.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080808">
+</head>
+
+<body>
+
+  <main class="app">
+
+    <header class="app-header">
+      <h1>TRACK.</h1>
+      <p id="current-date"></p>
+    </header>
+    
+    
+
+<section id="focus-page" class="hidden">
+  <button id="back-to-dashboard" type="button">
+    ← Retour
+  </button>
+
+  <h2>FOCUS.</h2>
+  <div id="focus-content">
+
+  <div id="active-session"></div>
+
+  <div id="focus-create-area">
+    <button id="add-session-button" type="button">+ Nouvelle session</button>
+
+    <form id="session-form" class="hidden">
+
+      <input
+        type="text"
+        id="session-subject"
+        placeholder="Matière ou activité..."
+      >
+
+      <label for="session-duration">Durée prévue</label>
+      <input
+        type="number"
+        id="session-duration"
+        min="1"
+        max="300"
+        value="45"
+      >
+
+      <textarea
+        id="session-description"
+        placeholder="Description ou objectif de la session..."
+      ></textarea>
+
+      <div id="session-actions"></div>
+
+      <button id="add-session-action" type="button">
+        + Ajouter une action
+      </button>
+
+      <button type="submit">
+        Démarrer la session
+      </button>
+
+    </form>
+  </div>
+
+  <div id="focus-stats"></div>
+  <div id="focus-weekly-chart">
+  <h3 class="focus-section-title">ACTIVITÉ HEBDOMADAIRE</h3>
+  <div id="focus-chart-total"></div>
+<div id="focus-chart-bars"></div>
+<div id="focus-day-details" class="hidden"></div>
+</div>
+  <div id="focus-statistics">
+  <h3 class="focus-section-title">STATISTIQUES</h3>
+
+  <div class="focus-stat-grid">
+    <div class="focus-stat-card">
+      <p class="focus-stat-value" id="focus-today">0 min</p>
+      <p class="focus-stat-label">Aujourd'hui</p>
+    </div>
+
+    <div class="focus-stat-card">
+      <p class="focus-stat-value" id="focus-week">0 min</p>
+      <p class="focus-stat-label">Cette semaine</p>
+    </div>
+
+    <div class="focus-stat-card">
+      <p class="focus-stat-value" id="focus-average">0 min</p>
+      <p class="focus-stat-label">Moyenne quotidienne</p>
+    </div>
+
+    <div class="focus-stat-card">
+      <p class="focus-stat-value" id="focus-sessions">0</p>
+      <p class="focus-stat-label">Sessions terminées</p>
+    </div>
+  </div>
+</div>
+
+</div>
+</section>
+<div class="focus-entry">
+  <button id="open-focus-button" type="button">
+    <span>✦</span> FOCUS
+  </button>
+</div>
+    <section class="section" id="tasks-section">
+      <h2>TÂCHES</h2>
+      <div id="task-content"></div>
+    </section>
+
+    <section class="section" id="progress-section">
+      <h2>PROGRESSION</h2>
+      <div id="progress-content"></div>
+    </section>
+
+    <section class="section" id="habits-section">
+      <h2>HABITUDES</h2>
+      <div id="habit-content"></div>
+    </section>
+
+    <section class="section" id="goals-section">
+      <h2>OBJECTIFS</h2>
+      <div id="goal-content"></div>
+    </section>
+
+    <footer>
+      DISCIPLINE OVER MOTIVATION.
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js");
+    });
+  }
+</script>
+
+</body>
+</html>
