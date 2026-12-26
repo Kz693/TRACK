@@ -1,4 +1,3 @@
-
 const today = getTodayKey();
 
 // -------------------------
@@ -23,7 +22,7 @@ document.querySelector("#current-date").textContent =
   });
 
 // -------------------------
-// TÃ‚CHES
+// TÂCHES
 // -------------------------
 
 function showTasks() {
@@ -40,22 +39,22 @@ function showTasks() {
           <input
             type="text"
             id="task-input"
-            placeholder="Nom de la tÃ¢che..."
+            placeholder="Nom de la tâche..."
             autocomplete="off"
           >
 
           <p class="subtask-form-heading">
-            Sous-tÃ¢ches (facultatif, 4 maximum)
+            Sous-tâches (facultatif, 4 maximum)
           </p>
 
           <div id="subtask-inputs"></div>
 
           <button id="add-subtask-button" type="button">
-            + Ajouter une sous-tÃ¢che
+            + Ajouter une sous-tâche
           </button>
 
           <button type="submit" class="validate-task-button">
-            CrÃ©er la tÃ¢che
+            Créer la tâche
           </button>
         </form>
       </div>
@@ -87,7 +86,7 @@ function showTasks() {
     const tasks = allTasks[today];
 
     if (tasks.length === 0) {
-      list.textContent = "Aucune tÃ¢che pour aujourd'hui.";
+      list.textContent = "Aucune tâche pour aujourd'hui.";
     }
 
     tasks.forEach(task => {
@@ -117,7 +116,7 @@ function showTasks() {
       }
 
       const deleteButton = document.createElement("button");
-      deleteButton.textContent = "Ã—";
+      deleteButton.textContent = "×";
       deleteButton.className = "delete-habit";
       deleteButton.type = "button";
 
@@ -133,47 +132,45 @@ function showTasks() {
       taskMain.append(checkbox, title, deleteButton);
       item.appendChild(taskMain);
 
-      
-if (task.subtasks && task.subtasks.length > 0) {
-  const details = document.createElement("details");
-  details.className = "subtask-details";
+      if (task.subtasks && task.subtasks.length > 0) {
+        const details = document.createElement("details");
+        details.className = "subtask-details";
 
-  const summary = document.createElement("summary");
-  summary.textContent = `Voir les sous-tÃ¢ches (${task.subtasks.length})`;
+        const summary = document.createElement("summary");
+        summary.textContent = `Voir les sous-tâches (${task.subtasks.length})`;
 
-  const subtaskList = document.createElement("div");
-  subtaskList.className = "subtask-list";
+        const subtaskList = document.createElement("div");
+        subtaskList.className = "subtask-list";
 
-  task.subtasks.forEach(subtask => {
-    const subtaskItem = document.createElement("label");
-    subtaskItem.className = "subtask-item";
+        task.subtasks.forEach(subtask => {
+          const subtaskItem = document.createElement("label");
+          subtaskItem.className = "subtask-item";
 
-    const subCheckbox = document.createElement("input");
-    subCheckbox.type = "checkbox";
-    subCheckbox.checked = subtask.done;
+          const subCheckbox = document.createElement("input");
+          subCheckbox.type = "checkbox";
+          subCheckbox.checked = subtask.done;
 
-    subCheckbox.addEventListener("change", () => {
-  subtask.done = subCheckbox.checked;
-  saveTasks();
-  renderTasks();
-  showProgress();
-});
+          subCheckbox.addEventListener("change", () => {
+            subtask.done = subCheckbox.checked;
+            saveTasks();
+            renderTasks();
+            showProgress();
+          });
 
-    const subText = document.createElement("span");
-    subText.textContent = subtask.text;
+          const subText = document.createElement("span");
+          subText.textContent = subtask.text;
 
-    if (subtask.done) {
-      subText.classList.add("completed-task");
-    }
+          if (subtask.done) {
+            subText.classList.add("completed-task");
+          }
 
-    subtaskItem.append(subCheckbox, subText);
-    subtaskList.appendChild(subtaskItem);
-  });
+          subtaskItem.append(subCheckbox, subText);
+          subtaskList.appendChild(subtaskItem);
+        });
 
-  details.append(summary, subtaskList);
-  item.appendChild(details);
-}
-
+        details.append(summary, subtaskList);
+        item.appendChild(details);
+      }
 
       list.appendChild(item);
     });
@@ -185,7 +182,7 @@ if (task.subtasks && task.subtasks.length > 0) {
     const input = document.createElement("input");
     input.type = "text";
     input.className = "subtask-input";
-    input.placeholder = `Sous-tÃ¢che ${subtaskInputs.children.length + 1}`;
+    input.placeholder = `Sous-tâche ${subtaskInputs.children.length + 1}`;
 
     subtaskInputs.appendChild(input);
 
@@ -332,7 +329,7 @@ function showHabits() {
       });
 
       const deleteButton = document.createElement("button");
-      deleteButton.textContent = "Ã—";
+      deleteButton.textContent = "×";
       deleteButton.className = "delete-habit";
       deleteButton.type = "button";
 
@@ -385,11 +382,9 @@ function showHabits() {
 
 showHabits();
 
- 
 // -------------------------
-// RÃ‰GULARITÃ‰ DES HABITUDES
+// RÉGULARITÉ DES HABITUDES
 // -------------------------
-
 
 function showRegularity() {
   const container = document.querySelector("#regularity-chart");
@@ -444,7 +439,7 @@ function showRegularity() {
         <div>
           <p>AUJOURD'HUI</p>
           <h3>${todayData.percentage}%</h3>
-          <span>${todayData.done}/${todayData.total} habitudes validÃ©es</span>
+          <span>${todayData.done}/${todayData.total} habitudes validées</span>
         </div>
       </div>
 
@@ -452,7 +447,7 @@ function showRegularity() {
         ${weekDays.map((item, index) => `
           <div class="progress-day" data-day="${index}" style="cursor:pointer">
             <span class="progress-value">
-              ${item.total > 0 ? item.percentage + "%" : "â€”"}
+              ${item.total > 0 ? item.percentage + "%" : "—"}
             </span>
             <div class="progress-bar-container">
               <div
@@ -478,7 +473,7 @@ function showRegularity() {
     details.innerHTML = `
       <div class="day-details">
         <h3>${["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"][index]}</h3>
-        <p>${selectedDay.done}/${selectedDay.total} habitudes validÃ©es</p>
+        <p>${selectedDay.done}/${selectedDay.total} habitudes validées</p>
         <div class="day-habit-list"></div>
       </div>
     `;
@@ -486,7 +481,7 @@ function showRegularity() {
     const habitList = details.querySelector(".day-habit-list");
 
     if (habits.length === 0) {
-      habitList.textContent = "Aucune habitude enregistrÃ©e.";
+      habitList.textContent = "Aucune habitude enregistrée.";
       return;
     }
 
@@ -497,7 +492,7 @@ function showRegularity() {
       const isDone = completedIndexes.includes(habitIndex);
 
       const status = document.createElement("span");
-      status.textContent = isDone ? "âœ“" : "â—‹";
+      status.textContent = isDone ? "✓" : "○";
       status.className = isDone ? "task-done" : "task-pending";
 
       const title = document.createElement("span");
@@ -511,7 +506,6 @@ function showRegularity() {
       habitList.appendChild(row);
     });
   }
-
 
   let selectedDay = null;
 
@@ -532,11 +526,9 @@ function showRegularity() {
 
 showRegularity();
 
-
 // -------------------------
 // PROGRESSION
 // -------------------------
-
 
 function showProgress() {
   const container = document.querySelector("#progress-content");
@@ -586,7 +578,7 @@ function showProgress() {
         <div>
           <p>AUJOURD'HUI</p>
           <h3>${todayProgress.percentage}%</h3>
-          <span>${todayProgress.total} tÃ¢che(s) prÃ©vue(s)</span>
+          <span>${todayProgress.total} tâche(s) prévue(s)</span>
         </div>
       </div>
 
@@ -594,7 +586,7 @@ function showProgress() {
         ${weekDays.map((item, index) => `
           <div class="progress-day" data-day="${index}" style="cursor:pointer">
             <span class="progress-value">
-              ${item.total > 0 ? item.percentage + "%" : "â€”"}
+              ${item.total > 0 ? item.percentage + "%" : "—"}
             </span>
             <div class="progress-bar-container">
               <div
@@ -620,7 +612,7 @@ function showProgress() {
     details.innerHTML = `
       <div class="day-details">
         <h3>${["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"][index]}</h3>
-        <p>${selectedDay.done}/${selectedDay.total} tÃ¢ches terminÃ©es</p>
+        <p>${selectedDay.done}/${selectedDay.total} tâches terminées</p>
         <div class="day-task-list"></div>
       </div>
     `;
@@ -628,7 +620,7 @@ function showProgress() {
     const taskList = details.querySelector(".day-task-list");
 
     if (tasks.length === 0) {
-      taskList.textContent = "Aucune tÃ¢che prÃ©vue ce jour.";
+      taskList.textContent = "Aucune tâche prévue ce jour.";
       return;
     }
 
@@ -637,7 +629,7 @@ function showProgress() {
       row.className = "day-task";
 
       const status = document.createElement("span");
-      status.textContent = task.done ? "âœ“" : "â—‹";
+      status.textContent = task.done ? "✓" : "○";
       status.className = task.done ? "task-done" : "task-pending";
 
       const title = document.createElement("span");
@@ -652,24 +644,25 @@ function showProgress() {
     });
   }
 
- let selectedDay = null;
+  let selectedDay = null;
 
-container.querySelectorAll(".progress-day").forEach(element => {
-  element.addEventListener("click", () => {
-    const index = Number(element.dataset.day);
+  container.querySelectorAll(".progress-day").forEach(element => {
+    element.addEventListener("click", () => {
+      const index = Number(element.dataset.day);
 
-    if (selectedDay === index) {
-      selectedDay = null;
-      details.innerHTML = "";
-    } else {
-      selectedDay = index;
-      showDayDetails(index);
-    }
+      if (selectedDay === index) {
+        selectedDay = null;
+        details.innerHTML = "";
+      } else {
+        selectedDay = index;
+        showDayDetails(index);
+      }
+    });
   });
-}); 
 }
 
 showProgress();
+
 // OBJECTIFS
 
 function showGoals() {
@@ -686,7 +679,7 @@ function showGoals() {
         <textarea id="goal-description" placeholder="Description de l'objectif..."></textarea>
         <label for="goal-deadline">Date limite</label>
         <input type="date" id="goal-deadline">
-        <button type="submit">CrÃ©er l'objectif</button>
+        <button type="submit">Créer l'objectif</button>
       </form>
     </div>
   `;
@@ -697,196 +690,194 @@ function showGoals() {
   const addButton = document.querySelector("#add-goal-button");
 
   function renderGoals() {
-  list.innerHTML = "";
+    list.innerHTML = "";
 
-  goals.forEach(goal => {
-    const item = document.createElement("div");
-    item.className = "goal-card";
-    const deleteButton = document.createElement("button");
-deleteButton.textContent = "Ã—";
-deleteButton.className = "delete-habit";
-deleteButton.type = "button";
+    goals.forEach(goal => {
+      const item = document.createElement("div");
+      item.className = "goal-card";
 
-deleteButton.addEventListener("click", () => {
-  const index = goals.findIndex(currentGoal => currentGoal.id === goal.id);
-  if (index === -1) return;
+      const deleteButton = document.createElement("button");
+      deleteButton.textContent = "×";
+      deleteButton.className = "delete-habit";
+      deleteButton.type = "button";
 
-  goals.splice(index, 1);
-  localStorage.setItem("goals", JSON.stringify(goals));
-  renderGoals();
-});
+      deleteButton.addEventListener("click", () => {
+        const index = goals.findIndex(currentGoal => currentGoal.id === goal.id);
+        if (index === -1) return;
 
-    const total = goal.stages.length;
-    const done = goal.stages.filter(stage => stage.done).length;
-    const percentage = total > 0 ? Math.round((done / total) * 100) : 0;
+        goals.splice(index, 1);
+        localStorage.setItem("goals", JSON.stringify(goals));
+        renderGoals();
+      });
 
-    const deadline = goal.deadline
-      ? new Date(goal.deadline + "T00:00:00").toLocaleDateString("fr-FR")
-      : "Aucune date";
+      const total = goal.stages.length;
+      const done = goal.stages.filter(stage => stage.done).length;
+      const percentage = total > 0 ? Math.round((done / total) * 100) : 0;
 
-    item.innerHTML = `
-      <div class="goal-card-header">
-        <span class="goal-card-title"></span>
-        <span class="goal-deadline">${deadline}</span>
-      </div>
+      const deadline = goal.deadline
+        ? new Date(goal.deadline + "T00:00:00").toLocaleDateString("fr-FR")
+        : "Aucune date";
 
-      <p class="goal-description"></p>
+      item.innerHTML = `
+        <div class="goal-card-header">
+          <span class="goal-card-title"></span>
+          <span class="goal-deadline">${deadline}</span>
+        </div>
 
-      <div class="goal-progress-info">
-        <span>PROGRESSION</span>
-        <span class="goal-percentage">${percentage}%</span>
-      </div>
+        <p class="goal-description"></p>
 
-      <div class="goal-progress-bar">
-        <div class="goal-progress-fill" style="width: ${percentage}%"></div>
-      </div>
+        <div class="goal-progress-info">
+          <span>PROGRESSION</span>
+          <span class="goal-percentage">${percentage}%</span>
+        </div>
 
-      <div class="goal-stages-toggle">
-        <span>${done}/${total} Ã©tapes validÃ©es</span>
-        <span>GÃ©rer les Ã©tapes â†“</span>
-      </div>
-    `;
+        <div class="goal-progress-bar">
+          <div class="goal-progress-fill" style="width: ${percentage}%"></div>
+        </div>
 
-    item.querySelector(".goal-card-title").textContent = goal.title;
-    item.querySelector(".goal-description").textContent = goal.description;
-    const toggle = item.querySelector(".goal-stages-toggle");
+        <div class="goal-stages-toggle">
+          <span>${done}/${total} étapes validées</span>
+          <span>Gérer les étapes ↓</span>
+        </div>
+      `;
 
-const stagesContainer = document.createElement("div");
-stagesContainer.className = "goal-stages";
-stagesContainer.style.display = "none";
+      item.querySelector(".goal-card-title").textContent = goal.title;
+      item.querySelector(".goal-description").textContent = goal.description;
+      const toggle = item.querySelector(".goal-stages-toggle");
 
-toggle.addEventListener("click", () => {
-  const isHidden = stagesContainer.style.display === "none";
-  stagesContainer.style.display = isHidden ? "block" : "none";
+      const stagesContainer = document.createElement("div");
+      stagesContainer.className = "goal-stages";
+      stagesContainer.style.display = "none";
 
-  goal.stagesOpen = !isHidden;
+      toggle.addEventListener("click", () => {
+        const isHidden = stagesContainer.style.display === "none";
+        stagesContainer.style.display = isHidden ? "block" : "none";
 
-  toggle.querySelector("span:last-child").textContent =
-    isHidden ? "Masquer les Ã©tapes â†‘" : "GÃ©rer les Ã©tapes â†“";
-});
+        goal.stagesOpen = !isHidden;
 
-if (goal.stagesOpen) {
-  stagesContainer.style.display = "block";
-  toggle.querySelector("span:last-child").textContent = "Masquer les Ã©tapes â†‘";
-}
+        toggle.querySelector("span:last-child").textContent =
+          isHidden ? "Masquer les étapes ↑" : "Gérer les étapes ↓";
+      });
 
-item.appendChild(stagesContainer);
-item.querySelector(".goal-card-header").appendChild(deleteButton);
-function saveGoals() {
-  localStorage.setItem("goals", JSON.stringify(goals));
-}
+      if (goal.stagesOpen) {
+        stagesContainer.style.display = "block";
+        toggle.querySelector("span:last-child").textContent = "Masquer les étapes ↑";
+      }
 
+      item.appendChild(stagesContainer);
+      item.querySelector(".goal-card-header").appendChild(deleteButton);
 
-goal.stages.forEach((stage, index) => {
-  const stageItem = document.createElement("div");
-  stageItem.className = "goal-stage";
+      function saveGoals() {
+        localStorage.setItem("goals", JSON.stringify(goals));
+      }
 
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.checked = stage.done;
+      goal.stages.forEach((stage, index) => {
+        const stageItem = document.createElement("div");
+        stageItem.className = "goal-stage";
 
-  const label = document.createElement("span");
-  label.textContent = stage.title;
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = stage.done;
 
-  if (stage.done) {
-    label.classList.add("completed-task");
+        const label = document.createElement("span");
+        label.textContent = stage.title;
+
+        if (stage.done) {
+          label.classList.add("completed-task");
+        }
+
+        checkbox.addEventListener("change", () => {
+          stage.done = checkbox.checked;
+          saveGoals();
+          renderGoals();
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "×";
+        deleteButton.className = "delete-stage";
+
+        deleteButton.addEventListener("click", () => {
+          goal.stages.splice(index, 1);
+          saveGoals();
+          renderGoals();
+        });
+
+        stageItem.append(checkbox, label, deleteButton);
+        stagesContainer.appendChild(stageItem);
+      });
+
+      const addStageButton = document.createElement("button");
+      addStageButton.type = "button";
+      addStageButton.textContent = "+ Ajouter une étape";
+      addStageButton.className = "add-stage-button";
+
+      const stageForm = document.createElement("form");
+      stageForm.className = "stage-form hidden";
+
+      const stageInput = document.createElement("input");
+      stageInput.type = "text";
+      stageInput.placeholder = "Nom de la sous-étape...";
+      stageInput.className = "stage-input";
+      stageInput.required = true;
+
+      const stageActions = document.createElement("div");
+      stageActions.className = "stage-actions";
+
+      const confirmStageButton = document.createElement("button");
+      confirmStageButton.type = "submit";
+      confirmStageButton.textContent = "Ajouter";
+      confirmStageButton.className = "stage-confirm-button";
+
+      const cancelStageButton = document.createElement("button");
+      cancelStageButton.type = "button";
+      cancelStageButton.textContent = "Annuler";
+      cancelStageButton.className = "stage-cancel-button";
+
+      stageActions.append(confirmStageButton, cancelStageButton);
+      stageForm.append(stageInput, stageActions);
+
+      addStageButton.addEventListener("click", () => {
+        stageForm.classList.toggle("hidden");
+
+        if (!stageForm.classList.contains("hidden")) {
+          stageInput.focus();
+        }
+      });
+
+      cancelStageButton.addEventListener("click", () => {
+        stageForm.reset();
+        stageForm.classList.add("hidden");
+      });
+
+      stageForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const title = stageInput.value.trim();
+        if (!title) return;
+
+        goal.stages.push({
+          id: crypto.randomUUID(),
+          title,
+          done: false
+        });
+
+        saveGoals();
+        renderGoals();
+      });
+
+      stagesContainer.append(addStageButton, stageForm);
+
+      list.appendChild(item);
+    });
   }
-
-  checkbox.addEventListener("change", () => {
-    stage.done = checkbox.checked;
-    saveGoals();
-    renderGoals();
-  });
-
-  const deleteButton = document.createElement("button");
-  deleteButton.textContent = "Ã—";
-  deleteButton.className = "delete-stage";
-
-  deleteButton.addEventListener("click", () => {
-    goal.stages.splice(index, 1);
-    saveGoals();
-    renderGoals();
-  });
-
-  stageItem.append(checkbox, label, deleteButton);
-  stagesContainer.appendChild(stageItem);
-});
-
-
-
-const addStageButton = document.createElement("button");
-addStageButton.type = "button";
-addStageButton.textContent = "+ Ajouter une Ã©tape";
-addStageButton.className = "add-stage-button";
-
-const stageForm = document.createElement("form");
-stageForm.className = "stage-form hidden";
-
-const stageInput = document.createElement("input");
-stageInput.type = "text";
-stageInput.placeholder = "Nom de la sous-Ã©tape...";
-stageInput.className = "stage-input";
-stageInput.required = true;
-
-const stageActions = document.createElement("div");
-stageActions.className = "stage-actions";
-
-const confirmStageButton = document.createElement("button");
-confirmStageButton.type = "submit";
-confirmStageButton.textContent = "Ajouter";
-confirmStageButton.className = "stage-confirm-button";
-
-const cancelStageButton = document.createElement("button");
-cancelStageButton.type = "button";
-cancelStageButton.textContent = "Annuler";
-cancelStageButton.className = "stage-cancel-button";
-
-stageActions.append(confirmStageButton, cancelStageButton);
-stageForm.append(stageInput, stageActions);
-
-addStageButton.addEventListener("click", () => {
-  stageForm.classList.toggle("hidden");
-
-  if (!stageForm.classList.contains("hidden")) {
-    stageInput.focus();
-  }
-});
-
-cancelStageButton.addEventListener("click", () => {
-  stageForm.reset();
-  stageForm.classList.add("hidden");
-});
-
-stageForm.addEventListener("submit", event => {
-  event.preventDefault();
-
-  const title = stageInput.value.trim();
-  if (!title) return;
-
-  goal.stages.push({
-    id: crypto.randomUUID(),
-    title,
-    done: false
-  });
-
-  saveGoals();
-  renderGoals();
-});
-
-stagesContainer.append(addStageButton, stageForm);
-
-
-    list.appendChild(item);
-  });
-}
 
   addButton.addEventListener("click", () => {
-  form.classList.toggle("hidden");
+    form.classList.toggle("hidden");
 
-  if (!form.classList.contains("hidden")) {
-    document.querySelector("#goal-title").focus();
-  }
-});
+    if (!form.classList.contains("hidden")) {
+      document.querySelector("#goal-title").focus();
+    }
+  });
 
   form.addEventListener("submit", event => {
     event.preventDefault();
@@ -917,8 +908,7 @@ stagesContainer.append(addStageButton, stageForm);
 
 showGoals();
 
-
- // -------------------------
+// -------------------------
 // NAVIGATION FOCUS
 // -------------------------
 
@@ -954,7 +944,6 @@ backButton.addEventListener("click", () => {
   });
 });
 
-
 // -------------------------
 // AFFICHAGE SESSION ACTIVE
 // -------------------------
@@ -975,7 +964,7 @@ function renderActiveSession() {
     <div class="panel active-focus-card">
       <p class="focus-label">SESSION EN COURS</p>
       <h3 class="focus-subject"></h3>
-      <p class="focus-duration">DurÃ©e prÃ©vue : ${session.duration} min</p>
+      <p class="focus-duration">Durée prévue : ${session.duration} min</p>
       <p class="focus-timer">--:--</p>
 
       <div class="focus-controls">
@@ -1038,9 +1027,8 @@ function renderActiveSession() {
   updateFocusTimer();
 }
 
-
 // -------------------------
-// CHRONOMÃˆTRE
+// CHRONOMÈTRE
 // -------------------------
 
 function updateFocusTimer() {
@@ -1082,7 +1070,6 @@ function updateFocusTimer() {
   }
 }
 
-
 // -------------------------
 // PAUSE ET REPRISE
 // -------------------------
@@ -1112,7 +1099,6 @@ function pauseOrResumeSession() {
 
   updateFocusTimer();
 }
-
 
 // -------------------------
 // FIN DE SESSION
@@ -1149,7 +1135,6 @@ function finishFocusSession() {
   renderFocusSummary(session);
 }
 
-
 // -------------------------
 // BILAN DE SESSION
 // -------------------------
@@ -1166,7 +1151,7 @@ function renderFocusSummary(session) {
 
   container.innerHTML = `
     <div class="panel focus-summary">
-      <p class="focus-label">SESSION TERMINÃ‰E</p>
+      <p class="focus-label">SESSION TERMINÉE</p>
       <h3 class="focus-subject"></h3>
       <p class="summary-time">${minutes} min ${seconds} sec</p>
       <p class="summary-actions">
@@ -1182,7 +1167,6 @@ function renderFocusSummary(session) {
     container.innerHTML = "";
   });
 }
-
 
 // -------------------------
 // CONNEXION DES BOUTONS
@@ -1200,7 +1184,6 @@ function connectFocusButtons() {
     endButton.addEventListener("click", finishFocusSession);
   }
 }
-
 
 // -------------------------
 // STATISTIQUES FOCUS
@@ -1251,7 +1234,7 @@ function showFocusDayDetails(dayStart) {
   container.innerHTML = `
     <p class="focus-detail-title">${title.toUpperCase()}</p>
     <p class="focus-detail-duration">
-      ${formatTime(totalSeconds)} Â· ${sessions.length} session(s)
+      ${formatTime(totalSeconds)} · ${sessions.length} session(s)
     </p>
     <div id="focus-detail-list"></div>
   `;
@@ -1259,7 +1242,7 @@ function showFocusDayDetails(dayStart) {
   const list = container.querySelector("#focus-detail-list");
 
   if (sessions.length === 0) {
-    list.textContent = "Aucune session ce jour-lÃ .";
+    list.textContent = "Aucune session ce jour-là.";
     return;
   }
 
@@ -1280,7 +1263,6 @@ function showFocusDayDetails(dayStart) {
   });
 }
 
-
 function renderFocusStatistics() {
   const history = JSON.parse(
     localStorage.getItem("focusHistory") || "[]"
@@ -1288,14 +1270,14 @@ function renderFocusStatistics() {
 
   const now = new Date();
 
-  // DÃ©but de la journÃ©e
+  // Début de la journée
   const todayStart = new Date(now);
   todayStart.setHours(0, 0, 0, 0);
 
   const tomorrowStart = new Date(todayStart);
   tomorrowStart.setDate(tomorrowStart.getDate() + 1);
 
-  // DÃ©but de la semaine (lundi)
+  // Début de la semaine (lundi)
   const weekStart = new Date(todayStart);
   const day = weekStart.getDay();
   const difference = day === 0 ? 6 : day - 1;
@@ -1304,7 +1286,7 @@ function renderFocusStatistics() {
   const nextWeekStart = new Date(weekStart);
   nextWeekStart.setDate(nextWeekStart.getDate() + 7);
 
-  // Sessions enregistrÃ©es
+  // Sessions enregistrées
   const validSessions = history.filter(session =>
     typeof session.actualDuration === "number"
   );
@@ -1432,7 +1414,7 @@ function renderFocusStatistics() {
     chartContainer.appendChild(day);
   });
 
-  // Mise Ã  jour des statistiques
+  // Mise à jour des statistiques
   document.querySelector("#focus-today").textContent =
     formatTime(todaySeconds);
 
@@ -1446,9 +1428,8 @@ function renderFocusStatistics() {
     weekSessions.length;
 }
 
-
 // -------------------------
-// DÃ‰MARRAGE D'UNE SESSION
+// DÉMARRAGE D'UNE SESSION
 // -------------------------
 
 const sessionForm = document.querySelector("#session-form");
@@ -1461,15 +1442,16 @@ addSessionButton.addEventListener("click", () => {
     document.querySelector("#session-subject").focus();
   }
 });
+
 const actionContainer = document.querySelector("#session-actions");
 const addActionButton = document.querySelector("#add-session-action");
 
 sessionForm.addEventListener("submit", event => {
   event.preventDefault();
 
-  // EmpÃªcher de lancer une deuxiÃ¨me session
+  // Empêcher de lancer une deuxième session
   if (localStorage.getItem("activeFocusSession")) {
-    alert("Une session est dÃ©jÃ  en cours.");
+    alert("Une session est déjà en cours.");
     return;
   }
 
@@ -1486,7 +1468,7 @@ sessionForm.addEventListener("submit", event => {
     .filter(value => value !== "");
 
   if (!subject || !duration || duration < 1 || duration > 300) {
-    alert("Indique une matiÃ¨re et une durÃ©e valide.");
+    alert("Indique une matière et une durée valide.");
     return;
   }
 
@@ -1563,15 +1545,15 @@ function showPlanning() {
 
     const previousButton = document.createElement("button");
     previousButton.type = "button";
-    previousButton.textContent = "â€¹";
+    previousButton.textContent = "‹";
 
     const weekTitle = document.createElement("span");
     weekTitle.textContent =
-      `${monday.toLocaleDateString("fr-FR", options)} â€” ${sunday.toLocaleDateString("fr-FR", options)}`;
+      `${monday.toLocaleDateString("fr-FR", options)} — ${sunday.toLocaleDateString("fr-FR", options)}`;
 
     const nextButton = document.createElement("button");
     nextButton.type = "button";
-    nextButton.textContent = "â€º";
+    nextButton.textContent = "›";
 
     previousButton.addEventListener("click", () => {
       selectedWeek.setDate(selectedWeek.getDate() - 7);
@@ -1644,7 +1626,7 @@ function showPlanning() {
 
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
-        deleteButton.textContent = "Ã—";
+        deleteButton.textContent = "×";
         deleteButton.className = "planning-delete-button";
 
         deleteButton.addEventListener("click", () => {
@@ -1668,14 +1650,14 @@ function showPlanning() {
       const addButton = document.createElement("button");
       addButton.type = "button";
       addButton.className = "planning-add-button";
-      addButton.textContent = "+ Ajouter une tÃ¢che";
+      addButton.textContent = "+ Ajouter une tâche";
 
       const form = document.createElement("form");
       form.className = "planning-task-form hidden";
 
       const input = document.createElement("input");
       input.type = "text";
-      input.placeholder = "Nom de la tÃ¢che...";
+      input.placeholder = "Nom de la tâche...";
       input.required = true;
 
       const submitButton = document.createElement("button");
@@ -1746,7 +1728,7 @@ console.log("BOUTON PLANNING :", openPlanningButton);
 const backFromPlanningButton = document.querySelector("#back-from-planning");
 
 openPlanningButton.addEventListener("click", () => {
-  console.log("CLIC PLANNING DÃ‰TECTÃ‰");
+  console.log("CLIC PLANNING DÉTECTÉ");
   dashboardSections.forEach(section => {
     section.classList.add("hidden");
   });
@@ -1779,9 +1761,9 @@ const backFromFreeTimeButton = document.querySelector("#back-from-free-time");
 const defaultFreeTimeCategories = [
   "Lecture",
   "Apprentissage",
-  "Culture gÃ©nÃ©rale",
-  "DÃ©veloppement personnel",
-  "CrÃ©ativitÃ©",
+  "Culture générale",
+  "Développement personnel",
+  "Créativité",
   "Sport",
   "Organisation",
   "Autre"
@@ -1830,7 +1812,7 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
   const toggleCreateActivityButton = document.createElement("button");
   toggleCreateActivityButton.type = "button";
   toggleCreateActivityButton.id = "toggle-create-activity-button";
-  toggleCreateActivityButton.textContent = "+ CrÃ©ation d'activitÃ©";
+  toggleCreateActivityButton.textContent = "+ Création d'activité";
 
   const freeTimeFormEl = document.querySelector("#free-time-form");
   if (freeTimeFormEl) {
@@ -1859,7 +1841,7 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
   const resetCategoriesButton = document.createElement("button");
   resetCategoriesButton.type = "button";
   resetCategoriesButton.id = "reset-free-time-categories";
-  resetCategoriesButton.textContent = "RÃ©initialiser";
+  resetCategoriesButton.textContent = "Réinitialiser";
 
   categoryActionsBar.append(editModeButton, resetCategoriesButton);
 
@@ -1872,11 +1854,11 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
       <input
         type="text"
         id="new-free-time-category"
-        placeholder="Nom de la nouvelle catÃ©gorie..."
+        placeholder="Nom de la nouvelle catégorie..."
         maxlength="30"
         required
       >
-      <button type="submit">+ CrÃ©er</button>
+      <button type="submit">+ Créer</button>
     </form>
     <div id="free-time-category-list"></div>
   `;
@@ -1976,7 +1958,7 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
 
       const countSpan = document.createElement("span");
       countSpan.className = "free-time-category-count";
-      countSpan.textContent = `${matchingActivities.length} ${isOpen ? "âˆ’" : "+"}`;
+      countSpan.textContent = `${matchingActivities.length} ${isOpen ? "−" : "+"}`;
 
       headerButton.append(nameSpan, countSpan);
 
@@ -1994,7 +1976,7 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
         if (matchingActivities.length === 0) {
           const empty = document.createElement("p");
           empty.className = "free-time-empty";
-          empty.textContent = "Aucune activitÃ© dans cette catÃ©gorie.";
+          empty.textContent = "Aucune activité dans cette catégorie.";
           panel.appendChild(empty);
         } else {
           matchingActivities.forEach(activity => {
@@ -2017,7 +1999,7 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
             if (detailsParts.length > 0) {
               const meta = document.createElement("span");
               meta.className = "free-time-activity-meta";
-              meta.textContent = detailsParts.join(" Â· ");
+              meta.textContent = detailsParts.join(" · ");
               info.appendChild(meta);
             }
 
@@ -2030,26 +2012,26 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
             editActivityButton.textContent = "Modifier";
 
             editActivityButton.addEventListener("click", () => {
-              const newName = prompt("Nom de l'activitÃ© :", activity.name);
+              const newName = prompt("Nom de l'activité :", activity.name);
               if (newName === null) return;
 
               const cleanName = newName.trim();
               if (!cleanName) return;
 
               const newDuration = prompt(
-                "DurÃ©e (ex : 30 min) :",
+                "Durée (ex : 30 min) :",
                 activity.duration || ""
               );
               if (newDuration === null) return;
 
               const newDifficulty = prompt(
-                "DifficultÃ© (facultatif) :",
+                "Difficulté (facultatif) :",
                 activity.difficulty || ""
               );
               if (newDifficulty === null) return;
 
               const newCategory = prompt(
-                `CatÃ©gorie (${freeTimeCategories.join(", ")}) :`,
+                `Catégorie (${freeTimeCategories.join(", ")}) :`,
                 activity.category || "Autre"
               );
               if (newCategory === null) return;
@@ -2069,13 +2051,12 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
             });
 
             const toTaskButton = document.createElement("button");
-
             toTaskButton.type = "button";
             toTaskButton.className = "free-time-to-task-button";
-            toTaskButton.textContent = "+ TÃ¢che";
+            toTaskButton.textContent = "+ Tâche";
             toTaskButton.addEventListener("click", () => {
               addActivityToTodayTasks(activity);
-              toTaskButton.textContent = "AjoutÃ©e âœ“";
+              toTaskButton.textContent = "Ajoutée ✓";
             });
 
             actions.appendChild(toTaskButton);
@@ -2084,10 +2065,9 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
               actions.appendChild(editActivityButton);
 
               const deleteActivityButton = document.createElement("button");
-
               deleteActivityButton.type = "button";
               deleteActivityButton.className = "free-time-delete-button";
-              deleteActivityButton.textContent = "Ã—";
+              deleteActivityButton.textContent = "×";
               deleteActivityButton.addEventListener("click", () => {
                 freeTimeActivities = freeTimeActivities.filter(
                   item => item.id !== activity.id
@@ -2142,7 +2122,7 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
         );
 
         if (alreadyExists) {
-          alert("Cette catÃ©gorie existe dÃ©jÃ .");
+          alert("Cette catégorie existe déjà.");
           return;
         }
 
@@ -2170,7 +2150,7 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
         deleteButton.textContent = "Supprimer";
         deleteButton.addEventListener("click", () => {
           const confirmed = confirm(
-            `Supprimer "${category}" ? Les activitÃ©s associÃ©es seront dÃ©placÃ©es dans Autre.`
+            `Supprimer "${category}" ? Les activités associées seront déplacées dans Autre.`
           );
           if (!confirmed) return;
 
@@ -2216,7 +2196,7 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
     );
 
     if (alreadyExists) {
-      alert("Cette catÃ©gorie existe dÃ©jÃ .");
+      alert("Cette catégorie existe déjà.");
       return;
     }
 
@@ -2233,7 +2213,7 @@ if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
 
   resetCategoriesButton.addEventListener("click", () => {
     const confirmed = confirm(
-      "RÃ©initialiser les catÃ©gories d'origine ? Les activitÃ©s des catÃ©gories personnalisÃ©es seront conservÃ©es dans Autre."
+      "Réinitialiser les catégories d'origine ? Les activités des catégories personnalisées seront conservées dans Autre."
     );
     if (!confirmed) return;
 
@@ -2338,7 +2318,7 @@ renderFocusStatistics();
 
 setInterval(updateFocusTimer, 250);
 
-// RÃ©initialiser les statistiques FOCUS
+// Réinitialiser les statistiques FOCUS
 const resetFocusButton = document.querySelector("#reset-focus-button");
 
 if (resetFocusButton) {
@@ -2346,12 +2326,12 @@ if (resetFocusButton) {
     const history = JSON.parse(localStorage.getItem("focusHistory")) || [];
 
     if (history.length === 0) {
-      alert("Aucune statistique Ã  rÃ©initialiser.");
+      alert("Aucune statistique à réinitialiser.");
       return;
     }
 
     const confirmed = confirm(
-      "RÃ©initialiser les statistiques FOCUS ? L'ancien historique sera archivÃ©."
+      "Réinitialiser les statistiques FOCUS ? L'ancien historique sera archivé."
     );
 
     if (!confirmed) return;
@@ -2367,7 +2347,7 @@ if (resetFocusButton) {
 
     renderFocusStatistics();
 
-    alert("Statistiques FOCUS rÃ©initialisÃ©es. Ton ancien historique est archivÃ©.");
+    alert("Statistiques FOCUS réinitialisées. Ton ancien historique est archivé.");
   });
 }
 
@@ -2375,7 +2355,7 @@ if (addActionButton && actionContainer) {
   addActionButton.addEventListener("click", () => {
     const input = document.createElement("input");
     input.type = "text";
-    input.placeholder = "Action Ã  faire...";
+    input.placeholder = "Action à faire...";
     actionContainer.appendChild(input);
     input.focus();
   });
