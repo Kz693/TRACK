@@ -23,7 +23,7 @@ document.querySelector("#current-date").textContent =
   });
 
 // -------------------------
-// TÂCHES
+// TÃ‚CHES
 // -------------------------
 
 function showTasks() {
@@ -40,22 +40,22 @@ function showTasks() {
           <input
             type="text"
             id="task-input"
-            placeholder="Nom de la tâche..."
+            placeholder="Nom de la tÃ¢che..."
             autocomplete="off"
           >
 
           <p class="subtask-form-heading">
-            Sous-tâches (facultatif, 4 maximum)
+            Sous-tÃ¢ches (facultatif, 4 maximum)
           </p>
 
           <div id="subtask-inputs"></div>
 
           <button id="add-subtask-button" type="button">
-            + Ajouter une sous-tâche
+            + Ajouter une sous-tÃ¢che
           </button>
 
           <button type="submit" class="validate-task-button">
-            Créer la tâche
+            CrÃ©er la tÃ¢che
           </button>
         </form>
       </div>
@@ -87,7 +87,7 @@ function showTasks() {
     const tasks = allTasks[today];
 
     if (tasks.length === 0) {
-      list.textContent = "Aucune tâche pour aujourd'hui.";
+      list.textContent = "Aucune tÃ¢che pour aujourd'hui.";
     }
 
     tasks.forEach(task => {
@@ -117,7 +117,7 @@ function showTasks() {
       }
 
       const deleteButton = document.createElement("button");
-      deleteButton.textContent = "×";
+      deleteButton.textContent = "Ã—";
       deleteButton.className = "delete-habit";
       deleteButton.type = "button";
 
@@ -139,7 +139,7 @@ if (task.subtasks && task.subtasks.length > 0) {
   details.className = "subtask-details";
 
   const summary = document.createElement("summary");
-  summary.textContent = `Voir les sous-tâches (${task.subtasks.length})`;
+  summary.textContent = `Voir les sous-tÃ¢ches (${task.subtasks.length})`;
 
   const subtaskList = document.createElement("div");
   subtaskList.className = "subtask-list";
@@ -153,9 +153,11 @@ if (task.subtasks && task.subtasks.length > 0) {
     subCheckbox.checked = subtask.done;
 
     subCheckbox.addEventListener("change", () => {
-      subtask.done = subCheckbox.checked;
-      saveTasks();
-    });
+  subtask.done = subCheckbox.checked;
+  saveTasks();
+  renderTasks();
+  showProgress();
+});
 
     const subText = document.createElement("span");
     subText.textContent = subtask.text;
@@ -183,7 +185,7 @@ if (task.subtasks && task.subtasks.length > 0) {
     const input = document.createElement("input");
     input.type = "text";
     input.className = "subtask-input";
-    input.placeholder = `Sous-tâche ${subtaskInputs.children.length + 1}`;
+    input.placeholder = `Sous-tÃ¢che ${subtaskInputs.children.length + 1}`;
 
     subtaskInputs.appendChild(input);
 
@@ -326,10 +328,11 @@ function showHabits() {
         }
 
         saveHabits();
+        showRegularity();
       });
 
       const deleteButton = document.createElement("button");
-      deleteButton.textContent = "×";
+      deleteButton.textContent = "Ã—";
       deleteButton.className = "delete-habit";
       deleteButton.type = "button";
 
@@ -343,6 +346,7 @@ function showHabits() {
         });
 
         saveHabits();
+        showRegularity();
         renderHabits();
       });
 
@@ -368,6 +372,7 @@ function showHabits() {
 
     habits.push(name);
     saveHabits();
+    showRegularity();
 
     input.value = "";
     form.classList.add("hidden");
@@ -382,8 +387,156 @@ showHabits();
 
  
 // -------------------------
+// RÃ‰GULARITÃ‰ DES HABITUDES
+// -------------------------
+
+
+function showRegularity() {
+  const container = document.querySelector("#regularity-chart");
+
+  const habits = JSON.parse(
+    localStorage.getItem("habits")
+  ) || [];
+
+  const completed = JSON.parse(
+    localStorage.getItem("completedHabits")
+  ) || {};
+
+  const now = new Date();
+  const monday = new Date(now);
+  const day = (now.getDay() + 6) % 7;
+
+  monday.setDate(now.getDate() - day);
+  monday.setHours(0, 0, 0, 0);
+
+  const weekDays = [];
+
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(monday);
+    date.setDate(monday.getDate() + i);
+
+    const key =
+      `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+    const completedIndexes = completed[key] || [];
+    const done = completedIndexes.length;
+    const total = habits.length;
+
+    const percentage = total > 0
+      ? Math.round((done / total) * 100)
+      : 0;
+
+    weekDays.push({
+      key,
+      label: ["L", "M", "M", "J", "V", "S", "D"][i],
+      percentage,
+      total,
+      done,
+      completedIndexes
+    });
+  }
+
+  const todayData = weekDays[day];
+
+  container.innerHTML = `
+    <div class="panel">
+      <div class="progress-summary">
+        <div>
+          <p>AUJOURD'HUI</p>
+          <h3>${todayData.percentage}%</h3>
+          <span>${todayData.done}/${todayData.total} habitudes validÃ©es</span>
+        </div>
+      </div>
+
+      <div class="progress-chart">
+        ${weekDays.map((item, index) => `
+          <div class="progress-day" data-day="${index}" style="cursor:pointer">
+            <span class="progress-value">
+              ${item.total > 0 ? item.percentage + "%" : "â€”"}
+            </span>
+            <div class="progress-bar-container">
+              <div
+                class="progress-bar regularity-bar"
+                style="height: ${item.percentage}%"
+              ></div>
+            </div>
+            <span class="progress-label">${item.label}</span>
+          </div>
+        `).join("")}
+      </div>
+
+      <div id="regularity-day-details"></div>
+    </div>
+  `;
+
+  const details = container.querySelector("#regularity-day-details");
+
+  function showDayDetails(index) {
+    const selectedDay = weekDays[index];
+    const completedIndexes = selectedDay.completedIndexes;
+
+    details.innerHTML = `
+      <div class="day-details">
+        <h3>${["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"][index]}</h3>
+        <p>${selectedDay.done}/${selectedDay.total} habitudes validÃ©es</p>
+        <div class="day-habit-list"></div>
+      </div>
+    `;
+
+    const habitList = details.querySelector(".day-habit-list");
+
+    if (habits.length === 0) {
+      habitList.textContent = "Aucune habitude enregistrÃ©e.";
+      return;
+    }
+
+    habits.forEach((habit, habitIndex) => {
+      const row = document.createElement("div");
+      row.className = "day-task";
+
+      const isDone = completedIndexes.includes(habitIndex);
+
+      const status = document.createElement("span");
+      status.textContent = isDone ? "âœ“" : "â—‹";
+      status.className = isDone ? "task-done" : "task-pending";
+
+      const title = document.createElement("span");
+      title.textContent = habit;
+
+      if (isDone) {
+        title.classList.add("completed-task");
+      }
+
+      row.append(status, title);
+      habitList.appendChild(row);
+    });
+  }
+
+
+  let selectedDay = null;
+
+  container.querySelectorAll(".progress-day").forEach(element => {
+    element.addEventListener("click", () => {
+      const index = Number(element.dataset.day);
+
+      if (selectedDay === index) {
+        selectedDay = null;
+        details.innerHTML = "";
+      } else {
+        selectedDay = index;
+        showDayDetails(index);
+      }
+    });
+  });
+}
+
+showRegularity();
+
+
+// -------------------------
 // PROGRESSION
 // -------------------------
+
 
 function showProgress() {
   const container = document.querySelector("#progress-content");
@@ -392,7 +545,6 @@ function showProgress() {
     localStorage.getItem("tasksByDate")
   ) || {};
 
-  // Trouver le lundi de la semaine actuelle
   const now = new Date();
   const monday = new Date(now);
   const day = (now.getDay() + 6) % 7;
@@ -418,9 +570,11 @@ function showProgress() {
       : 0;
 
     weekDays.push({
+      key,
       label: ["L", "M", "M", "J", "V", "S", "D"][i],
       percentage,
-      total
+      total,
+      done
     });
   }
 
@@ -432,14 +586,16 @@ function showProgress() {
         <div>
           <p>AUJOURD'HUI</p>
           <h3>${todayProgress.percentage}%</h3>
-          <span>${todayProgress.total} tâche(s) prévue(s)</span>
+          <span>${todayProgress.total} tÃ¢che(s) prÃ©vue(s)</span>
         </div>
       </div>
 
       <div class="progress-chart">
         ${weekDays.map((item, index) => `
-          <div class="progress-day">
-            <span class="progress-value">${item.total > 0 ? item.percentage + "%" : "—"}</span>
+          <div class="progress-day" data-day="${index}" style="cursor:pointer">
+            <span class="progress-value">
+              ${item.total > 0 ? item.percentage + "%" : "â€”"}
+            </span>
             <div class="progress-bar-container">
               <div
                 class="progress-bar"
@@ -450,8 +606,67 @@ function showProgress() {
           </div>
         `).join("")}
       </div>
+
+      <div id="progress-day-details"></div>
     </div>
   `;
+
+  const details = container.querySelector("#progress-day-details");
+
+  function showDayDetails(index) {
+    const selectedDay = weekDays[index];
+    const tasks = allTasks[selectedDay.key] || [];
+
+    details.innerHTML = `
+      <div class="day-details">
+        <h3>${["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"][index]}</h3>
+        <p>${selectedDay.done}/${selectedDay.total} tÃ¢ches terminÃ©es</p>
+        <div class="day-task-list"></div>
+      </div>
+    `;
+
+    const taskList = details.querySelector(".day-task-list");
+
+    if (tasks.length === 0) {
+      taskList.textContent = "Aucune tÃ¢che prÃ©vue ce jour.";
+      return;
+    }
+
+    tasks.forEach(task => {
+      const row = document.createElement("div");
+      row.className = "day-task";
+
+      const status = document.createElement("span");
+      status.textContent = task.done ? "âœ“" : "â—‹";
+      status.className = task.done ? "task-done" : "task-pending";
+
+      const title = document.createElement("span");
+      title.textContent = task.title;
+
+      if (task.done) {
+        title.classList.add("completed-task");
+      }
+
+      row.append(status, title);
+      taskList.appendChild(row);
+    });
+  }
+
+ let selectedDay = null;
+
+container.querySelectorAll(".progress-day").forEach(element => {
+  element.addEventListener("click", () => {
+    const index = Number(element.dataset.day);
+
+    if (selectedDay === index) {
+      selectedDay = null;
+      details.innerHTML = "";
+    } else {
+      selectedDay = index;
+      showDayDetails(index);
+    }
+  });
+}); 
 }
 
 showProgress();
@@ -471,7 +686,7 @@ function showGoals() {
         <textarea id="goal-description" placeholder="Description de l'objectif..."></textarea>
         <label for="goal-deadline">Date limite</label>
         <input type="date" id="goal-deadline">
-        <button type="submit">Créer l'objectif</button>
+        <button type="submit">CrÃ©er l'objectif</button>
       </form>
     </div>
   `;
@@ -488,7 +703,7 @@ function showGoals() {
     const item = document.createElement("div");
     item.className = "goal-card";
     const deleteButton = document.createElement("button");
-deleteButton.textContent = "×";
+deleteButton.textContent = "Ã—";
 deleteButton.className = "delete-habit";
 deleteButton.type = "button";
 
@@ -527,8 +742,8 @@ deleteButton.addEventListener("click", () => {
       </div>
 
       <div class="goal-stages-toggle">
-        <span>${done}/${total} étapes validées</span>
-        <span>Gérer les étapes ↓</span>
+        <span>${done}/${total} Ã©tapes validÃ©es</span>
+        <span>GÃ©rer les Ã©tapes â†“</span>
       </div>
     `;
 
@@ -547,12 +762,12 @@ toggle.addEventListener("click", () => {
   goal.stagesOpen = !isHidden;
 
   toggle.querySelector("span:last-child").textContent =
-    isHidden ? "Masquer les étapes ↑" : "Gérer les étapes ↓";
+    isHidden ? "Masquer les Ã©tapes â†‘" : "GÃ©rer les Ã©tapes â†“";
 });
 
 if (goal.stagesOpen) {
   stagesContainer.style.display = "block";
-  toggle.querySelector("span:last-child").textContent = "Masquer les étapes ↑";
+  toggle.querySelector("span:last-child").textContent = "Masquer les Ã©tapes â†‘";
 }
 
 item.appendChild(stagesContainer);
@@ -560,6 +775,7 @@ item.querySelector(".goal-card-header").appendChild(deleteButton);
 function saveGoals() {
   localStorage.setItem("goals", JSON.stringify(goals));
 }
+
 
 goal.stages.forEach((stage, index) => {
   const stageItem = document.createElement("div");
@@ -582,23 +798,74 @@ goal.stages.forEach((stage, index) => {
     renderGoals();
   });
 
-  stageItem.append(checkbox, label);
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Ã—";
+  deleteButton.className = "delete-stage";
+
+  deleteButton.addEventListener("click", () => {
+    goal.stages.splice(index, 1);
+    saveGoals();
+    renderGoals();
+  });
+
+  stageItem.append(checkbox, label, deleteButton);
   stagesContainer.appendChild(stageItem);
 });
 
+
+
 const addStageButton = document.createElement("button");
 addStageButton.type = "button";
-addStageButton.textContent = "+ Ajouter une étape";
+addStageButton.textContent = "+ Ajouter une Ã©tape";
 addStageButton.className = "add-stage-button";
 
-addStageButton.addEventListener("click", () => {
-  const title = prompt("Nom de l'étape :");
+const stageForm = document.createElement("form");
+stageForm.className = "stage-form hidden";
 
-  if (!title || !title.trim()) return;
+const stageInput = document.createElement("input");
+stageInput.type = "text";
+stageInput.placeholder = "Nom de la sous-Ã©tape...";
+stageInput.className = "stage-input";
+stageInput.required = true;
+
+const stageActions = document.createElement("div");
+stageActions.className = "stage-actions";
+
+const confirmStageButton = document.createElement("button");
+confirmStageButton.type = "submit";
+confirmStageButton.textContent = "Ajouter";
+confirmStageButton.className = "stage-confirm-button";
+
+const cancelStageButton = document.createElement("button");
+cancelStageButton.type = "button";
+cancelStageButton.textContent = "Annuler";
+cancelStageButton.className = "stage-cancel-button";
+
+stageActions.append(confirmStageButton, cancelStageButton);
+stageForm.append(stageInput, stageActions);
+
+addStageButton.addEventListener("click", () => {
+  stageForm.classList.toggle("hidden");
+
+  if (!stageForm.classList.contains("hidden")) {
+    stageInput.focus();
+  }
+});
+
+cancelStageButton.addEventListener("click", () => {
+  stageForm.reset();
+  stageForm.classList.add("hidden");
+});
+
+stageForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const title = stageInput.value.trim();
+  if (!title) return;
 
   goal.stages.push({
     id: crypto.randomUUID(),
-    title: title.trim(),
+    title,
     done: false
   });
 
@@ -606,7 +873,8 @@ addStageButton.addEventListener("click", () => {
   renderGoals();
 });
 
-stagesContainer.appendChild(addStageButton);
+stagesContainer.append(addStageButton, stageForm);
+
 
     list.appendChild(item);
   });
@@ -648,7 +916,9 @@ stagesContainer.appendChild(addStageButton);
 }
 
 showGoals();
-// -------------------------
+
+
+ // -------------------------
 // NAVIGATION FOCUS
 // -------------------------
 
@@ -657,18 +927,19 @@ const backButton = document.querySelector("#back-to-dashboard");
 const focusPage = document.querySelector("#focus-page");
 
 const dashboardElements = [
+  document.querySelector(".navigation-buttons"),
   document.querySelector("#tasks-section"),
   document.querySelector("#progress-section"),
   document.querySelector("#habits-section"),
+  document.querySelector("#regularity-section"),
   document.querySelector("#goals-section"),
-  document.querySelector(".focus-entry"),
   document.querySelector("footer")
 ];
 
 // Ouvrir FOCUS
 focusButton.addEventListener("click", () => {
   dashboardElements.forEach(element => {
-    element.classList.add("hidden");
+    if (element) element.classList.add("hidden");
   });
 
   focusPage.classList.remove("hidden");
@@ -679,292 +950,10 @@ backButton.addEventListener("click", () => {
   focusPage.classList.add("hidden");
 
   dashboardElements.forEach(element => {
-    element.classList.remove("hidden");
+    if (element) element.classList.remove("hidden");
   });
-})
-// -------------------------
-// CRÉATION DES SESSIONS FOCUS
-// -------------------------
-
-const sessionForm = document.querySelector("#session-form");
-const addSessionButton = document.querySelector("#add-session-button");
-const actionContainer = document.querySelector("#session-actions");
-const addActionButton = document.querySelector("#add-session-action");
-
-// Afficher le formulaire
-addSessionButton.addEventListener("click", () => {
-  sessionForm.classList.toggle("hidden");
-
-  if (!sessionForm.classList.contains("hidden")) {
-    document.querySelector("#session-subject").focus();
-  }
 });
 
-// Ajouter une action
-
-addActionButton.addEventListener("click", () => {
-  if (actionContainer.children.length >= 10) return;
-
-  const actionRow = document.createElement("div");
-  actionRow.className = "session-action-row";
-
-  const input = document.createElement("input");
-  input.type = "text";
-  input.className = "session-action-input";
-  input.placeholder = `Action ${actionContainer.children.length + 1}`;
-
-  const deleteButton = document.createElement("button");
-  deleteButton.type = "button";
-  deleteButton.textContent = "×";
-  deleteButton.className = "delete-session-action";
-
-  deleteButton.addEventListener("click", () => {
-    actionRow.remove();
-
-    Array.from(actionContainer.children).forEach((row, index) => {
-      row.querySelector("input").placeholder = `Action ${index + 1}`;
-    });
-
-    addActionButton.classList.remove("hidden");
-  });
-
-  actionRow.append(input, deleteButton);
-  actionContainer.appendChild(actionRow);
-  input.focus();
-
-  if (actionContainer.children.length >= 10) {
-    addActionButton.classList.add("hidden");
-  }
-});
-
-// Démarrer une session
-sessionForm.addEventListener("submit", event => {
-  event.preventDefault();
-
-  const subject = document.querySelector("#session-subject").value.trim();
-  const duration = Number(document.querySelector("#session-duration").value);
-  const description = document.querySelector("#session-description").value.trim();
-
-  const actions = Array.from(
-    actionContainer.querySelectorAll("input")
-  )
-    .map(input => input.value.trim())
-    .filter(value => value !== "");
-
-  if (!subject || !duration || duration < 1 || duration > 300) {
-    alert("Indique une matière et une durée valide.");
-    return;
-  }
-
-  const session = {
-    id: crypto.randomUUID(),
-    subject,
-    duration,
-    description,
-    actions,
-    startedAt: Date.now(),
-    status: "active"
-  };
-
-    localStorage.setItem("activeFocusSession", JSON.stringify(session));
-
-  sessionForm.reset();
-  actionContainer.innerHTML = "";
-  addActionButton.classList.remove("hidden");
-  sessionForm.classList.add("hidden");
-
-  renderActiveSession();
-
-function updateFocusTimer() {
-  const session = JSON.parse(
-    localStorage.getItem("activeFocusSession")
-  );
-
-  const timer = document.querySelector(".focus-timer");
-
-  if (!session || !timer) return;
-
-  const durationMs = session.duration * 60 * 1000;
-  const elapsedMs = Date.now() - session.startedAt;
-  const remainingMs = Math.max(0, durationMs - elapsedMs);
-
-  const totalSeconds = Math.ceil(remainingMs / 1000);
-  const minutes = Math.floor(totalSeconds / 60);
-  const seconds = totalSeconds % 60;
-
-  timer.textContent =
-    String(minutes).padStart(2, "0") + ":" +
-    String(seconds).padStart(2, "0");
-}
-
-
-function updateFocusTimer() {
-  const session = JSON.parse(
-    localStorage.getItem("activeFocusSession")
-  );
-
-  const timer = document.querySelector(".focus-timer");
-
-  if (!session || !timer) return;
-
-  const durationMs = session.duration * 60 * 1000;
-
-  let elapsedMs = session.elapsedBeforePause || 0;
-
-  if (session.status === "active") {
-    elapsedMs += Date.now() - session.startedAt;
-  }
-
-  const remainingMs = Math.max(0, durationMs - elapsedMs);
-  const totalSeconds = Math.ceil(remainingMs / 1000);
-
-  const minutes = Math.floor(totalSeconds / 60);
-  const seconds = totalSeconds % 60;
-
-  timer.textContent =
-    String(minutes).padStart(2, "0") + ":" +
-    String(seconds).padStart(2, "0");
-
-  const pauseButton = document.querySelector("#pause-session-button");
-
-  if (pauseButton) {
-    pauseButton.textContent =
-      session.status === "paused" ? "REPRENDRE" : "PAUSE";
-  }
-
-  if (remainingMs <= 0 && session.status === "active") {
-    
-function finishFocusSession() {
-  const session = JSON.parse(
-    localStorage.getItem("activeFocusSession")
-  );
-
-  if (!session) return;
-
-  let elapsedMs = session.elapsedBeforePause || 0;
-
-  if (session.status === "active") {
-    elapsedMs += Date.now() - session.startedAt;
-  }
-
-  session.actualDuration = Math.floor(elapsedMs / 1000);
-  session.status = "completed";
-  session.endedAt = Date.now();
-
-  const history = JSON.parse(
-    localStorage.getItem("focusHistory") || "[]"
-  );
-
-  history.push(session);
-
-  localStorage.setItem("focusHistory", JSON.stringify(history));
-  renderFocusStatistics();
-  localStorage.removeItem("activeFocusSession");
-
-  renderActiveSession();
-  renderFocusSummary(session);
-}
-
-  }
-}
-
-function pauseOrResumeSession() {
-  const session = JSON.parse(
-    localStorage.getItem("activeFocusSession")
-  );
-
-  if (!session) return;
-
-  if (session.status === "active") {
-    session.elapsedBeforePause =
-      (session.elapsedBeforePause || 0) +
-      (Date.now() - session.startedAt);
-
-    session.status = "paused";
-  } else {
-    session.startedAt = Date.now();
-    session.status = "active";
-  }
-
-  localStorage.setItem("activeFocusSession", JSON.stringify(session));
-  updateFocusTimer();
-}
-
-function finishFocusSession() {
-  const session = JSON.parse(
-    localStorage.getItem("activeFocusSession")
-  );
-
-  if (!session) return;
-
-  let elapsedMs = session.elapsedBeforePause || 0;
-
-  if (session.status === "active") {
-    elapsedMs += Date.now() - session.startedAt;
-  }
-
-  session.actualDuration = Math.floor(elapsedMs / 1000);
-  session.status = "completed";
-
-  const history = JSON.parse(
-    localStorage.getItem("focusHistory") || "[]"
-  );
-
-  history.push(session);
-
-  localStorage.setItem("focusHistory", JSON.stringify(history));
-  localStorage.removeItem("activeFocusSession");
-
-  renderActiveSession();
-}
-function renderFocusSummary(session) {
-  const container = document.querySelector("#focus-stats");
-
-  const minutes = Math.floor(session.actualDuration / 60);
-  const seconds = session.actualDuration % 60;
-
-  const completedActions = session.actions.filter(action =>
-    typeof action === "object" && action.done
-  ).length;
-
-  container.innerHTML = `
-    <div class="panel focus-summary">
-      <p class="focus-label">SESSION TERMINÉE</p>
-      <h3 class="focus-subject"></h3>
-      <p class="summary-time">${minutes} min ${seconds} sec</p>
-      <p class="summary-actions">
-        ${completedActions} / ${session.actions.length} actions accomplies
-      </p>
-      <button id="close-focus-summary">FERMER LE BILAN</button>
-    </div>
-  `;
-
-  container.querySelector(".focus-subject").textContent = session.subject;
-
-  document.querySelector("#close-focus-summary").addEventListener("click", () => {
-    container.innerHTML = "";
-  });
-}
-
-function connectFocusButtons() {
-  const pauseButton = document.querySelector("#pause-session-button");
-  const endButton = document.querySelector("#end-session-button");
-
-  if (pauseButton) {
-    pauseButton.addEventListener("click", pauseOrResumeSession);
-  }
-
-  if (endButton) {
-    endButton.addEventListener("click", finishFocusSession);
-  }
-}
-
-connectFocusButtons();
-setInterval(updateFocusTimer, 250);
-updateFocusTimer();
-
-
-});
 
 // -------------------------
 // AFFICHAGE SESSION ACTIVE
@@ -986,12 +975,12 @@ function renderActiveSession() {
     <div class="panel active-focus-card">
       <p class="focus-label">SESSION EN COURS</p>
       <h3 class="focus-subject"></h3>
-      <p class="focus-duration">Durée prévue : ${session.duration} min</p>
+      <p class="focus-duration">DurÃ©e prÃ©vue : ${session.duration} min</p>
       <p class="focus-timer">--:--</p>
 
       <div class="focus-controls">
-        <button id="pause-session-button">PAUSE</button>
-        <button id="end-session-button">TERMINER</button>
+        <button id="pause-session-button" type="button">PAUSE</button>
+        <button id="end-session-button" type="button">TERMINER</button>
       </div>
 
       <p class="focus-description"></p>
@@ -1000,29 +989,46 @@ function renderActiveSession() {
   `;
 
   container.querySelector(".focus-subject").textContent = session.subject;
-  container.querySelector(".focus-description").textContent = session.description;
+  container.querySelector(".focus-description").textContent =
+    session.description || "";
 
   const actionList = container.querySelector(".focus-action-list");
 
-  session.actions.forEach((action, index) => {
+  (session.actions || []).forEach((action, index) => {
     const label = document.createElement("label");
     label.className = "focus-action";
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-    checkbox.checked = typeof action === "object" ? action.done : false;
+    checkbox.checked =
+      typeof action === "object" ? action.done : false;
 
     checkbox.addEventListener("change", () => {
-      session.actions[index] = {
-        text: typeof action === "object" ? action.text : action,
+      const currentSession = JSON.parse(
+        localStorage.getItem("activeFocusSession")
+      );
+
+      if (!currentSession) return;
+
+      const currentAction = currentSession.actions[index];
+
+      currentSession.actions[index] = {
+        text:
+          typeof currentAction === "object"
+            ? currentAction.text
+            : currentAction,
         done: checkbox.checked
       };
 
-      localStorage.setItem("activeFocusSession", JSON.stringify(session));
+      localStorage.setItem(
+        "activeFocusSession",
+        JSON.stringify(currentSession)
+      );
     });
 
     const text = document.createElement("span");
-    text.textContent = typeof action === "object" ? action.text : action;
+    text.textContent =
+      typeof action === "object" ? action.text : action;
 
     label.append(checkbox, text);
     actionList.appendChild(label);
@@ -1034,7 +1040,7 @@ function renderActiveSession() {
 
 
 // -------------------------
-// CHRONOMETRE
+// CHRONOMÃˆTRE
 // -------------------------
 
 function updateFocusTimer() {
@@ -1099,7 +1105,11 @@ function pauseOrResumeSession() {
     session.status = "active";
   }
 
-  localStorage.setItem("activeFocusSession", JSON.stringify(session));
+  localStorage.setItem(
+    "activeFocusSession",
+    JSON.stringify(session)
+  );
+
   updateFocusTimer();
 }
 
@@ -1132,10 +1142,10 @@ function finishFocusSession() {
   history.push(session);
 
   localStorage.setItem("focusHistory", JSON.stringify(history));
-  renderFocusStatistics();
   localStorage.removeItem("activeFocusSession");
 
   renderActiveSession();
+  renderFocusStatistics();
   renderFocusSummary(session);
 }
 
@@ -1150,19 +1160,19 @@ function renderFocusSummary(session) {
   const minutes = Math.floor(session.actualDuration / 60);
   const seconds = session.actualDuration % 60;
 
-  const completedActions = session.actions.filter(action =>
+  const completedActions = (session.actions || []).filter(action =>
     typeof action === "object" && action.done
   ).length;
 
   container.innerHTML = `
     <div class="panel focus-summary">
-      <p class="focus-label">SESSION TERMINÉE</p>
+      <p class="focus-label">SESSION TERMINÃ‰E</p>
       <h3 class="focus-subject"></h3>
       <p class="summary-time">${minutes} min ${seconds} sec</p>
       <p class="summary-actions">
-        ${completedActions} / ${session.actions.length} actions accomplies
+        ${completedActions} / ${(session.actions || []).length} actions accomplies
       </p>
-      <button id="close-focus-summary">FERMER LE BILAN</button>
+      <button id="close-focus-summary" type="button">FERMER LE BILAN</button>
     </div>
   `;
 
@@ -1191,6 +1201,7 @@ function connectFocusButtons() {
   }
 }
 
+
 // -------------------------
 // STATISTIQUES FOCUS
 // -------------------------
@@ -1214,7 +1225,8 @@ function showFocusDayDetails(dayStart) {
   });
 
   const totalSeconds = sessions.reduce(
-    (total, session) => total + session.actualDuration, 0
+    (total, session) => total + session.actualDuration,
+    0
   );
 
   function formatTime(seconds) {
@@ -1239,7 +1251,7 @@ function showFocusDayDetails(dayStart) {
   container.innerHTML = `
     <p class="focus-detail-title">${title.toUpperCase()}</p>
     <p class="focus-detail-duration">
-      ${formatTime(totalSeconds)} · ${sessions.length} session(s)
+      ${formatTime(totalSeconds)} Â· ${sessions.length} session(s)
     </p>
     <div id="focus-detail-list"></div>
   `;
@@ -1247,7 +1259,7 @@ function showFocusDayDetails(dayStart) {
   const list = container.querySelector("#focus-detail-list");
 
   if (sessions.length === 0) {
-    list.textContent = "Aucune session ce jour-là.";
+    list.textContent = "Aucune session ce jour-lÃ .";
     return;
   }
 
@@ -1268,6 +1280,7 @@ function showFocusDayDetails(dayStart) {
   });
 }
 
+
 function renderFocusStatistics() {
   const history = JSON.parse(
     localStorage.getItem("focusHistory") || "[]"
@@ -1275,152 +1288,151 @@ function renderFocusStatistics() {
 
   const now = new Date();
 
-  // Début de la journée
-const todayStart = new Date(now);
-todayStart.setHours(0, 0, 0, 0);
+  // DÃ©but de la journÃ©e
+  const todayStart = new Date(now);
+  todayStart.setHours(0, 0, 0, 0);
 
-const tomorrowStart = new Date(todayStart);
-tomorrowStart.setDate(tomorrowStart.getDate() + 1);
+  const tomorrowStart = new Date(todayStart);
+  tomorrowStart.setDate(tomorrowStart.getDate() + 1);
 
-// Début de la semaine (lundi)
-const weekStart = new Date(todayStart);
-const day = weekStart.getDay();
-const difference = day === 0 ? 6 : day - 1;
-weekStart.setDate(weekStart.getDate() - difference);
+  // DÃ©but de la semaine (lundi)
+  const weekStart = new Date(todayStart);
+  const day = weekStart.getDay();
+  const difference = day === 0 ? 6 : day - 1;
+  weekStart.setDate(weekStart.getDate() - difference);
 
-// Sessions enregistrées
-const validSessions = history.filter(session =>
-  typeof session.actualDuration === "number"
-);
+  const nextWeekStart = new Date(weekStart);
+  nextWeekStart.setDate(nextWeekStart.getDate() + 7);
 
-// Sessions du jour
-const todaySessions = validSessions.filter(session => {
-  const date = session.endedAt || session.startedAt;
+  // Sessions enregistrÃ©es
+  const validSessions = history.filter(session =>
+    typeof session.actualDuration === "number"
+  );
 
-  return date >= todayStart.getTime() &&
-         date < tomorrowStart.getTime();
-});
+  // Sessions du jour
+  const todaySessions = validSessions.filter(session => {
+    const date = session.endedAt || session.startedAt;
 
-// Sessions de la semaine
-const weekSessions = validSessions.filter(session => {
-  const date = session.endedAt || session.startedAt;
+    return date >= todayStart.getTime() &&
+           date < tomorrowStart.getTime();
+  });
 
-  return date >= weekStart.getTime();
-});
+  // Sessions de la semaine
+  const weekSessions = validSessions.filter(session => {
+    const date = session.endedAt || session.startedAt;
 
-// Temps total
-const todaySeconds = todaySessions.reduce(
-  (total, session) => total + session.actualDuration, 0
-);
+    return date >= weekStart.getTime() &&
+           date < nextWeekStart.getTime();
+  });
 
-const weekSeconds = weekSessions.reduce(
-  (total, session) => total + session.actualDuration, 0
-);
+  // Temps total
+  const todaySeconds = todaySessions.reduce(
+    (total, session) => total + session.actualDuration, 0
+  );
 
-  // Moyenne sur 7 jours
+  const weekSeconds = weekSessions.reduce(
+    (total, session) => total + session.actualDuration, 0
+  );
+
   const averageSeconds = weekSeconds / 7;
 
-// GRAPHIQUE HEBDOMADAIRE
-
-const chartContainer = document.querySelector("#focus-chart-bars");
-
-const dayNames = ["LUN", "MAR", "MER", "JEU", "VEN", "SAM", "DIM"];
-
-const dailyTotals = [];
-
-for (let i = 0; i < 7; i++) {
-  const dayStart = new Date(weekStart);
-  dayStart.setDate(weekStart.getDate() + i);
-
-  const nextDay = new Date(dayStart);
-  nextDay.setDate(dayStart.getDate() + 1);
-
-  const total = validSessions
-    .filter(session => {
-      const date = session.endedAt || session.startedAt;
-
-      return date >= dayStart.getTime() &&
-             date < nextDay.getTime();
-    })
-    .reduce((sum, session) => sum + session.actualDuration, 0);
-
-  dailyTotals.push(total);
-}
-const chartTotal = document.querySelector("#focus-chart-total");
-
-chartTotal.textContent =
-  "TOTAL : " + formatTime(weekSeconds);
-
-const maxSeconds = Math.max(...dailyTotals, 60);
-
-chartContainer.innerHTML = "";
-
-dailyTotals.forEach((seconds, index) => {
-  const height = (seconds / maxSeconds) * 100;
-
-  const dayStart = new Date(weekStart);
-  dayStart.setDate(weekStart.getDate() + index);
-
-  const isToday = dayStart.toDateString() === now.toDateString();
-
-  const day = document.createElement("div");
-  day.className = "focus-chart-day" + (isToday ? " today" : "");
-
-  const value = document.createElement("span");
-  value.className = "focus-chart-value";
-  value.textContent = seconds < 60
-  ? Math.floor(seconds) + " sec"
-  : Math.floor(seconds / 60) + " min";
-
-  const barContainer = document.createElement("div");
-  barContainer.className = "focus-chart-bar-container";
-
-  const bar = document.createElement("div");
-  bar.className = "focus-chart-bar";
-  bar.style.height = Math.max(height, 3) + "%";
-  bar.style.cursor = "pointer";
-
-bar.addEventListener("click", () => {
-  const details = document.querySelector("#focus-day-details");
-
-  if (
-    !details.classList.contains("hidden") &&
-    details.dataset.selectedDay === dayStart.toDateString()
-  ) {
-    details.classList.add("hidden");
-    details.dataset.selectedDay = "";
-  } else {
-    showFocusDayDetails(dayStart);
-    details.dataset.selectedDay = dayStart.toDateString();
-  }
-});
-
-  const label = document.createElement("span");
-  label.className = "focus-chart-label";
-  label.textContent = dayNames[index];
-
-  barContainer.appendChild(bar);
-  day.append(value, barContainer, label);
-  chartContainer.appendChild(day);
-});
-
-
   function formatTime(seconds) {
-  const minutes = Math.floor(seconds / 60);
-  const hours = Math.floor(minutes / 60);
-  const remainingMinutes = minutes % 60;
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
 
-  if (hours > 0) {
-    return `${hours} h ${remainingMinutes} min`;
+    if (hours > 0) {
+      return `${hours} h ${remainingMinutes} min`;
+    }
+
+    if (minutes > 0) {
+      return `${minutes} min`;
+    }
+
+    return `${Math.floor(seconds)} sec`;
   }
 
-  if (minutes > 0) {
-    return `${minutes} min`;
+  // Graphique hebdomadaire
+  const chartContainer = document.querySelector("#focus-chart-bars");
+  const chartTotal = document.querySelector("#focus-chart-total");
+
+  const dayNames = ["LUN", "MAR", "MER", "JEU", "VEN", "SAM", "DIM"];
+  const dailyTotals = [];
+
+  for (let i = 0; i < 7; i++) {
+    const dayStart = new Date(weekStart);
+    dayStart.setDate(weekStart.getDate() + i);
+
+    const nextDay = new Date(dayStart);
+    nextDay.setDate(dayStart.getDate() + 1);
+
+    const total = validSessions
+      .filter(session => {
+        const date = session.endedAt || session.startedAt;
+
+        return date >= dayStart.getTime() &&
+               date < nextDay.getTime();
+      })
+      .reduce((sum, session) => sum + session.actualDuration, 0);
+
+    dailyTotals.push(total);
   }
 
-  return `${Math.floor(seconds)} sec`;
-}
+  chartTotal.textContent = "TOTAL : " + formatTime(weekSeconds);
 
+  const maxSeconds = Math.max(...dailyTotals, 60);
+  chartContainer.innerHTML = "";
+
+  dailyTotals.forEach((seconds, index) => {
+    const height = (seconds / maxSeconds) * 100;
+
+    const dayStart = new Date(weekStart);
+    dayStart.setDate(weekStart.getDate() + index);
+
+    const isToday = dayStart.toDateString() === now.toDateString();
+
+    const day = document.createElement("div");
+    day.className = "focus-chart-day" + (isToday ? " today" : "");
+
+    const value = document.createElement("span");
+    value.className = "focus-chart-value";
+    value.textContent = seconds < 60
+      ? Math.floor(seconds) + " sec"
+      : Math.floor(seconds / 60) + " min";
+
+    const barContainer = document.createElement("div");
+    barContainer.className = "focus-chart-bar-container";
+
+    const bar = document.createElement("div");
+    bar.className = "focus-chart-bar";
+    bar.style.height = Math.max(height, 3) + "%";
+    bar.style.cursor = "pointer";
+
+    bar.addEventListener("click", () => {
+      const details = document.querySelector("#focus-day-details");
+
+      if (
+        !details.classList.contains("hidden") &&
+        details.dataset.selectedDay === dayStart.toDateString()
+      ) {
+        details.classList.add("hidden");
+        details.dataset.selectedDay = "";
+      } else {
+        showFocusDayDetails(dayStart);
+        details.dataset.selectedDay = dayStart.toDateString();
+      }
+    });
+
+    const label = document.createElement("span");
+    label.className = "focus-chart-label";
+    label.textContent = dayNames[index];
+
+    barContainer.appendChild(bar);
+    day.append(value, barContainer, label);
+    chartContainer.appendChild(day);
+  });
+
+  // Mise Ã  jour des statistiques
   document.querySelector("#focus-today").textContent =
     formatTime(todaySeconds);
 
@@ -1436,11 +1448,942 @@ bar.addEventListener("click", () => {
 
 
 // -------------------------
+// DÃ‰MARRAGE D'UNE SESSION
+// -------------------------
+
+const sessionForm = document.querySelector("#session-form");
+const addSessionButton = document.querySelector("#add-session-button");
+
+addSessionButton.addEventListener("click", () => {
+  sessionForm.classList.toggle("hidden");
+
+  if (!sessionForm.classList.contains("hidden")) {
+    document.querySelector("#session-subject").focus();
+  }
+});
+const actionContainer = document.querySelector("#session-actions");
+const addActionButton = document.querySelector("#add-session-action");
+
+sessionForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  // EmpÃªcher de lancer une deuxiÃ¨me session
+  if (localStorage.getItem("activeFocusSession")) {
+    alert("Une session est dÃ©jÃ  en cours.");
+    return;
+  }
+
+  const subject = document.querySelector("#session-subject").value.trim();
+  const duration = Number(
+    document.querySelector("#session-duration").value
+  );
+  const description = document.querySelector("#session-description").value.trim();
+
+  const actions = Array.from(
+    actionContainer.querySelectorAll("input")
+  )
+    .map(input => input.value.trim())
+    .filter(value => value !== "");
+
+  if (!subject || !duration || duration < 1 || duration > 300) {
+    alert("Indique une matiÃ¨re et une durÃ©e valide.");
+    return;
+  }
+
+  const session = {
+    id: crypto.randomUUID(),
+    subject,
+    duration,
+    description,
+    actions,
+    startedAt: Date.now(),
+    elapsedBeforePause: 0,
+    status: "active"
+  };
+
+  localStorage.setItem(
+    "activeFocusSession",
+    JSON.stringify(session)
+  );
+
+  sessionForm.reset();
+  actionContainer.innerHTML = "";
+  addActionButton.classList.remove("hidden");
+  sessionForm.classList.add("hidden");
+
+  renderActiveSession();
+});
+
+// -------------------------
+// PLANNING
+// -------------------------
+
+function showPlanning() {
+  const container = document.querySelector("#planning-days");
+
+  const allTasks = JSON.parse(
+    localStorage.getItem("tasksByDate")
+  ) || {};
+
+  let selectedWeek = new Date();
+  selectedWeek.setHours(0, 0, 0, 0);
+
+  function getMonday(date) {
+    const monday = new Date(date);
+    const day = monday.getDay();
+    const difference = day === 0 ? -6 : 1 - day;
+
+    monday.setDate(monday.getDate() + difference);
+    return monday;
+  }
+
+  function getDateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  }
+
+  function saveTasks() {
+    localStorage.setItem("tasksByDate", JSON.stringify(allTasks));
+  }
+
+  function renderPlanning() {
+    container.innerHTML = "";
+
+    const monday = getMonday(selectedWeek);
+    const sunday = new Date(monday);
+    sunday.setDate(monday.getDate() + 6);
+
+    const options = { day: "numeric", month: "long" };
+
+    const weekLabel = document.createElement("div");
+    weekLabel.className = "planning-week-navigation";
+
+    const previousButton = document.createElement("button");
+    previousButton.type = "button";
+    previousButton.textContent = "â€¹";
+
+    const weekTitle = document.createElement("span");
+    weekTitle.textContent =
+      `${monday.toLocaleDateString("fr-FR", options)} â€” ${sunday.toLocaleDateString("fr-FR", options)}`;
+
+    const nextButton = document.createElement("button");
+    nextButton.type = "button";
+    nextButton.textContent = "â€º";
+
+    previousButton.addEventListener("click", () => {
+      selectedWeek.setDate(selectedWeek.getDate() - 7);
+      renderPlanning();
+    });
+
+    nextButton.addEventListener("click", () => {
+      selectedWeek.setDate(selectedWeek.getDate() + 7);
+      renderPlanning();
+    });
+
+    weekLabel.append(previousButton, weekTitle, nextButton);
+    container.appendChild(weekLabel);
+
+    const dayNames = [
+      "LUNDI",
+      "MARDI",
+      "MERCREDI",
+      "JEUDI",
+      "VENDREDI",
+      "SAMEDI",
+      "DIMANCHE"
+    ];
+
+    for (let i = 0; i < 7; i++) {
+      const currentDate = new Date(monday);
+      currentDate.setDate(monday.getDate() + i);
+
+      const dateKey = getDateKey(currentDate);
+
+      if (!allTasks[dateKey]) {
+        allTasks[dateKey] = [];
+      }
+
+      const dayContainer = document.createElement("div");
+      dayContainer.className = "planning-day";
+
+      const heading = document.createElement("h3");
+      heading.textContent =
+        `${dayNames[i]} ${currentDate.getDate()}`;
+
+      const taskList = document.createElement("div");
+      taskList.className = "planning-task-list";
+
+      allTasks[dateKey].forEach(task => {
+        const taskItem = document.createElement("div");
+        taskItem.className = "planning-task-item";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+
+        checkbox.addEventListener("change", () => {
+          task.done = checkbox.checked;
+          saveTasks();
+          renderPlanning();
+          showProgress();
+
+          if (dateKey === today) {
+            showTasks();
+          }
+        });
+
+        const title = document.createElement("span");
+        title.textContent = task.title;
+
+        if (task.done) {
+          title.classList.add("completed-task");
+        }
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Ã—";
+        deleteButton.className = "planning-delete-button";
+
+        deleteButton.addEventListener("click", () => {
+          allTasks[dateKey] = allTasks[dateKey].filter(
+            currentTask => currentTask.id !== task.id
+          );
+
+          saveTasks();
+          renderPlanning();
+          showProgress();
+
+          if (dateKey === today) {
+            showTasks();
+          }
+        });
+
+        taskItem.append(checkbox, title, deleteButton);
+        taskList.appendChild(taskItem);
+      });
+
+      const addButton = document.createElement("button");
+      addButton.type = "button";
+      addButton.className = "planning-add-button";
+      addButton.textContent = "+ Ajouter une tÃ¢che";
+
+      const form = document.createElement("form");
+      form.className = "planning-task-form hidden";
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.placeholder = "Nom de la tÃ¢che...";
+      input.required = true;
+
+      const submitButton = document.createElement("button");
+      submitButton.type = "submit";
+      submitButton.textContent = "Ajouter";
+
+      const cancelButton = document.createElement("button");
+      cancelButton.type = "button";
+      cancelButton.textContent = "Annuler";
+
+      addButton.addEventListener("click", () => {
+        form.classList.toggle("hidden");
+
+        if (!form.classList.contains("hidden")) {
+          input.focus();
+        }
+      });
+
+      cancelButton.addEventListener("click", () => {
+        form.reset();
+        form.classList.add("hidden");
+      });
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const title = input.value.trim();
+
+        if (!title) return;
+
+        allTasks[dateKey].push({
+          id: crypto.randomUUID(),
+          title,
+          done: false,
+          subtasks: []
+        });
+
+        saveTasks();
+        renderPlanning();
+        showProgress();
+
+        if (dateKey === today) {
+          showTasks();
+        }
+      });
+
+      form.append(input, submitButton, cancelButton);
+
+      dayContainer.append(heading, taskList, addButton, form);
+      container.appendChild(dayContainer);
+    }
+
+    saveTasks();
+  }
+
+  renderPlanning();
+}
+
+// Navigation PLANNING
+
+const planningPage = document.querySelector("#planning-page");
+const dashboardSections = document.querySelectorAll(
+  ".app > .section, .app > .navigation-buttons, .app > footer"
+);
+
+const openPlanningButton = document.querySelector("#open-planning-button");
+console.log("BOUTON PLANNING :", openPlanningButton);
+const backFromPlanningButton = document.querySelector("#back-from-planning");
+
+openPlanningButton.addEventListener("click", () => {
+  console.log("CLIC PLANNING DÃ‰TECTÃ‰");
+  dashboardSections.forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  focusPage.classList.add("hidden");
+  planningPage.classList.remove("hidden");
+
+  showPlanning();
+  window.scrollTo(0, 0);
+});
+
+backFromPlanningButton.addEventListener("click", () => {
+  planningPage.classList.add("hidden");
+
+  dashboardSections.forEach(section => {
+    section.classList.remove("hidden");
+  });
+
+  window.scrollTo(0, 0);
+});
+
+// -------------------------
+// NAVIGATION TEMPS LIBRE
+// -------------------------
+
+const freeTimePage = document.querySelector("#free-time-page");
+const openFreeTimeButton = document.querySelector("#open-free-time-button");
+const backFromFreeTimeButton = document.querySelector("#back-from-free-time");
+
+const defaultFreeTimeCategories = [
+  "Lecture",
+  "Apprentissage",
+  "Culture gÃ©nÃ©rale",
+  "DÃ©veloppement personnel",
+  "CrÃ©ativitÃ©",
+  "Sport",
+  "Organisation",
+  "Autre"
+];
+
+let freeTimeCategories = JSON.parse(
+  localStorage.getItem("freeTimeCategories") || "null"
+) || [...defaultFreeTimeCategories];
+
+function normalizeFreeTimeCategories() {
+  const withoutOther = freeTimeCategories.filter(category => category !== "Autre");
+  freeTimeCategories = [...withoutOther, "Autre"];
+}
+
+normalizeFreeTimeCategories();
+
+function saveFreeTimeCategories() {
+  localStorage.setItem(
+    "freeTimeCategories",
+    JSON.stringify(freeTimeCategories)
+  );
+}
+
+const freeTimeCategorySelect = document.querySelector("#free-time-category");
+const freeTimeActivitiesContainer = document.querySelector("#free-time-activities");
+const freeTimeNameInput = document.querySelector("#free-time-name");
+const freeTimeDurationInput = document.querySelector("#free-time-duration");
+const freeTimeDifficultyInput = document.querySelector("#free-time-difficulty");
+const addFreeTimeActivityButton = document.querySelector("#add-free-time-activity");
+
+let freeTimeActivities = JSON.parse(
+  localStorage.getItem("freeTimeActivities") || "[]"
+);
+
+function saveFreeTimeActivities() {
+  localStorage.setItem(
+    "freeTimeActivities",
+    JSON.stringify(freeTimeActivities)
+  );
+}
+
+if (freeTimePage && freeTimeCategorySelect && freeTimeActivitiesContainer) {
+  let openCategoryName = null;
+  let isEditMode = false;
+
+  const toggleCreateActivityButton = document.createElement("button");
+  toggleCreateActivityButton.type = "button";
+  toggleCreateActivityButton.id = "toggle-create-activity-button";
+  toggleCreateActivityButton.textContent = "+ CrÃ©ation d'activitÃ©";
+
+  const freeTimeFormEl = document.querySelector("#free-time-form");
+  if (freeTimeFormEl) {
+    freeTimeFormEl.classList.add("hidden");
+    freeTimeFormEl.parentNode.insertBefore(toggleCreateActivityButton, freeTimeFormEl);
+
+    toggleCreateActivityButton.addEventListener("click", () => {
+      freeTimeFormEl.classList.toggle("hidden");
+      if (!freeTimeFormEl.classList.contains("hidden") && freeTimeNameInput) {
+        freeTimeNameInput.focus();
+      }
+    });
+  }
+
+  const categoriesAccordion = document.createElement("div");
+  categoriesAccordion.id = "free-time-categories-accordion";
+
+  const categoryActionsBar = document.createElement("div");
+  categoryActionsBar.id = "free-time-category-actions-bar";
+
+  const editModeButton = document.createElement("button");
+  editModeButton.type = "button";
+  editModeButton.id = "edit-free-time-mode-button";
+  editModeButton.textContent = "Modifier";
+
+  const resetCategoriesButton = document.createElement("button");
+  resetCategoriesButton.type = "button";
+  resetCategoriesButton.id = "reset-free-time-categories";
+  resetCategoriesButton.textContent = "RÃ©initialiser";
+
+  categoryActionsBar.append(editModeButton, resetCategoriesButton);
+
+  const categoryManager = document.createElement("div");
+  categoryManager.id = "free-time-category-manager";
+  categoryManager.classList.add("hidden");
+
+  categoryManager.innerHTML = `
+    <form id="free-time-category-form">
+      <input
+        type="text"
+        id="new-free-time-category"
+        placeholder="Nom de la nouvelle catÃ©gorie..."
+        maxlength="30"
+        required
+      >
+      <button type="submit">+ CrÃ©er</button>
+    </form>
+    <div id="free-time-category-list"></div>
+  `;
+
+  freeTimeActivitiesContainer.parentNode.insertBefore(
+    categoriesAccordion,
+    freeTimeActivitiesContainer
+  );
+  freeTimeActivitiesContainer.parentNode.insertBefore(
+    categoryActionsBar,
+    freeTimeActivitiesContainer
+  );
+  freeTimeActivitiesContainer.parentNode.insertBefore(
+    categoryManager,
+    freeTimeActivitiesContainer
+  );
+
+  freeTimeActivitiesContainer.classList.add("hidden");
+
+  const categoryForm = document.querySelector("#free-time-category-form");
+  const newCategoryInput = document.querySelector("#new-free-time-category");
+  const categoryList = document.querySelector("#free-time-category-list");
+
+  function updateFreeTimeCategorySelect() {
+    normalizeFreeTimeCategories();
+    freeTimeCategorySelect.innerHTML = "";
+
+    freeTimeCategories.forEach(category => {
+      const option = document.createElement("option");
+      option.value = category;
+      option.textContent = category;
+      freeTimeCategorySelect.appendChild(option);
+    });
+  }
+
+  function updateSavedActivityCategories(oldCategory, newCategory) {
+    const savedActivities = localStorage.getItem("freeTimeActivities");
+    if (savedActivities === null) return;
+
+    const activities = JSON.parse(savedActivities);
+    activities.forEach(activity => {
+      if (activity.category === oldCategory) {
+        activity.category = newCategory;
+      }
+    });
+
+    localStorage.setItem("freeTimeActivities", JSON.stringify(activities));
+    freeTimeActivities = activities;
+  }
+
+  function addActivityToTodayTasks(activity) {
+    const allTasks = JSON.parse(localStorage.getItem("tasksByDate")) || {};
+    if (!allTasks[today]) {
+      allTasks[today] = [];
+    }
+
+    const label = activity.duration
+      ? `${activity.name} (${activity.duration})`
+      : activity.name;
+
+    allTasks[today].push({
+      id: crypto.randomUUID(),
+      title: label,
+      done: false,
+      subtasks: []
+    });
+
+    localStorage.setItem("tasksByDate", JSON.stringify(allTasks));
+    showTasks();
+    showProgress();
+  }
+
+  function renderFreeTimeCategoryBlocks() {
+    normalizeFreeTimeCategories();
+    categoriesAccordion.innerHTML = "";
+
+    freeTimeCategories.forEach(category => {
+      const block = document.createElement("div");
+      block.className = "free-time-category-block";
+
+      const isOpen = openCategoryName === category;
+      if (isOpen) {
+        block.classList.add("is-open");
+      }
+
+      const matchingActivities = freeTimeActivities.filter(
+        act => (act.category || "Autre") === category
+      );
+
+      const headerButton = document.createElement("button");
+      headerButton.type = "button";
+      headerButton.className = "free-time-category-trigger";
+
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "free-time-category-name";
+      nameSpan.textContent = category;
+
+      const countSpan = document.createElement("span");
+      countSpan.className = "free-time-category-count";
+      countSpan.textContent = `${matchingActivities.length} ${isOpen ? "âˆ’" : "+"}`;
+
+      headerButton.append(nameSpan, countSpan);
+
+      headerButton.addEventListener("click", () => {
+        openCategoryName = openCategoryName === category ? null : category;
+        renderFreeTimeCategoryBlocks();
+      });
+
+      block.appendChild(headerButton);
+
+      if (isOpen) {
+        const panel = document.createElement("div");
+        panel.className = "free-time-category-panel";
+
+        if (matchingActivities.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "free-time-empty";
+          empty.textContent = "Aucune activitÃ© dans cette catÃ©gorie.";
+          panel.appendChild(empty);
+        } else {
+          matchingActivities.forEach(activity => {
+            const row = document.createElement("div");
+            row.className = "free-time-activity-row";
+
+            const info = document.createElement("div");
+            info.className = "free-time-activity-info";
+
+            const title = document.createElement("span");
+            title.className = "free-time-activity-title";
+            title.textContent = activity.name;
+
+            const detailsParts = [];
+            if (activity.duration) detailsParts.push(activity.duration);
+            if (activity.difficulty) detailsParts.push(activity.difficulty);
+
+            info.appendChild(title);
+
+            if (detailsParts.length > 0) {
+              const meta = document.createElement("span");
+              meta.className = "free-time-activity-meta";
+              meta.textContent = detailsParts.join(" Â· ");
+              info.appendChild(meta);
+            }
+
+            const actions = document.createElement("div");
+            actions.className = "free-time-activity-actions";
+
+            const editActivityButton = document.createElement("button");
+            editActivityButton.type = "button";
+            editActivityButton.className = "free-time-edit-button";
+            editActivityButton.textContent = "Modifier";
+
+            editActivityButton.addEventListener("click", () => {
+              const newName = prompt("Nom de l'activitÃ© :", activity.name);
+              if (newName === null) return;
+
+              const cleanName = newName.trim();
+              if (!cleanName) return;
+
+              const newDuration = prompt(
+                "DurÃ©e (ex : 30 min) :",
+                activity.duration || ""
+              );
+              if (newDuration === null) return;
+
+              const newDifficulty = prompt(
+                "DifficultÃ© (facultatif) :",
+                activity.difficulty || ""
+              );
+              if (newDifficulty === null) return;
+
+              const newCategory = prompt(
+                `CatÃ©gorie (${freeTimeCategories.join(", ")}) :`,
+                activity.category || "Autre"
+              );
+              if (newCategory === null) return;
+
+              const matchedCategory = freeTimeCategories.find(
+                cat => cat.toLowerCase() === newCategory.trim().toLowerCase()
+              );
+
+              activity.name = cleanName;
+              activity.duration = newDuration.trim();
+              activity.difficulty = newDifficulty.trim();
+              activity.category = matchedCategory || activity.category || "Autre";
+
+              saveFreeTimeActivities();
+              openCategoryName = activity.category;
+              renderFreeTimeCategoryBlocks();
+            });
+
+            const toTaskButton = document.createElement("button");
+
+            toTaskButton.type = "button";
+            toTaskButton.className = "free-time-to-task-button";
+            toTaskButton.textContent = "+ TÃ¢che";
+            toTaskButton.addEventListener("click", () => {
+              addActivityToTodayTasks(activity);
+              toTaskButton.textContent = "AjoutÃ©e âœ“";
+            });
+
+            actions.appendChild(toTaskButton);
+
+            if (isEditMode) {
+              actions.appendChild(editActivityButton);
+
+              const deleteActivityButton = document.createElement("button");
+
+              deleteActivityButton.type = "button";
+              deleteActivityButton.className = "free-time-delete-button";
+              deleteActivityButton.textContent = "Ã—";
+              deleteActivityButton.addEventListener("click", () => {
+                freeTimeActivities = freeTimeActivities.filter(
+                  item => item.id !== activity.id
+                );
+                saveFreeTimeActivities();
+                renderFreeTimeCategoryBlocks();
+              });
+              actions.appendChild(deleteActivityButton);
+            }
+
+            row.append(info, actions);
+            panel.appendChild(row);
+          });
+        }
+
+        block.appendChild(panel);
+      }
+
+      categoriesAccordion.appendChild(block);
+    });
+  }
+
+  function renderFreeTimeCategories() {
+    normalizeFreeTimeCategories();
+    categoryList.innerHTML = "";
+
+    freeTimeCategories.forEach(category => {
+      const row = document.createElement("div");
+      row.className = "free-time-category-row";
+
+      const name = document.createElement("span");
+      name.className = "free-time-category-name";
+      name.textContent = category;
+
+      const actions = document.createElement("div");
+      actions.className = "free-time-category-row-actions";
+
+      const renameButton = document.createElement("button");
+      renameButton.type = "button";
+      renameButton.textContent = "Renommer";
+      renameButton.addEventListener("click", () => {
+        const newName = prompt("Nouveau nom :", category);
+        if (newName === null) return;
+
+        const cleanName = newName.trim();
+        if (!cleanName) return;
+
+        const alreadyExists = freeTimeCategories.some(
+          existing =>
+            existing.toLowerCase() === cleanName.toLowerCase() &&
+            existing !== category
+        );
+
+        if (alreadyExists) {
+          alert("Cette catÃ©gorie existe dÃ©jÃ .");
+          return;
+        }
+
+        freeTimeCategories = freeTimeCategories.map(item =>
+          item === category ? cleanName : item
+        );
+
+        if (openCategoryName === category) {
+          openCategoryName = cleanName;
+        }
+
+        updateSavedActivityCategories(category, cleanName);
+        normalizeFreeTimeCategories();
+        saveFreeTimeCategories();
+        updateFreeTimeCategorySelect();
+        renderFreeTimeCategories();
+        renderFreeTimeCategoryBlocks();
+      });
+
+      actions.appendChild(renameButton);
+
+      if (category !== "Autre") {
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Supprimer";
+        deleteButton.addEventListener("click", () => {
+          const confirmed = confirm(
+            `Supprimer "${category}" ? Les activitÃ©s associÃ©es seront dÃ©placÃ©es dans Autre.`
+          );
+          if (!confirmed) return;
+
+          freeTimeCategories = freeTimeCategories.filter(
+            item => item !== category
+          );
+
+          if (openCategoryName === category) {
+            openCategoryName = null;
+          }
+
+          updateSavedActivityCategories(category, "Autre");
+          normalizeFreeTimeCategories();
+          saveFreeTimeCategories();
+          updateFreeTimeCategorySelect();
+          renderFreeTimeCategories();
+          renderFreeTimeCategoryBlocks();
+        });
+
+        actions.appendChild(deleteButton);
+      }
+
+      row.append(name, actions);
+      categoryList.appendChild(row);
+    });
+  }
+
+  editModeButton.addEventListener("click", () => {
+    isEditMode = !isEditMode;
+    categoryManager.classList.toggle("hidden", !isEditMode);
+    editModeButton.classList.toggle("is-active", isEditMode);
+    renderFreeTimeCategoryBlocks();
+  });
+
+  categoryForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = newCategoryInput.value.trim();
+    if (!name) return;
+
+    const alreadyExists = freeTimeCategories.some(
+      category => category.toLowerCase() === name.toLowerCase()
+    );
+
+    if (alreadyExists) {
+      alert("Cette catÃ©gorie existe dÃ©jÃ .");
+      return;
+    }
+
+    freeTimeCategories.push(name);
+    normalizeFreeTimeCategories();
+
+    saveFreeTimeCategories();
+    updateFreeTimeCategorySelect();
+    renderFreeTimeCategories();
+    renderFreeTimeCategoryBlocks();
+
+    newCategoryInput.value = "";
+  });
+
+  resetCategoriesButton.addEventListener("click", () => {
+    const confirmed = confirm(
+      "RÃ©initialiser les catÃ©gories d'origine ? Les activitÃ©s des catÃ©gories personnalisÃ©es seront conservÃ©es dans Autre."
+    );
+    if (!confirmed) return;
+
+    const savedActivities = localStorage.getItem("freeTimeActivities");
+    if (savedActivities !== null) {
+      const activities = JSON.parse(savedActivities);
+      activities.forEach(activity => {
+        if (!defaultFreeTimeCategories.includes(activity.category)) {
+          activity.category = "Autre";
+        }
+      });
+      localStorage.setItem("freeTimeActivities", JSON.stringify(activities));
+      freeTimeActivities = activities;
+    }
+
+    freeTimeCategories = [...defaultFreeTimeCategories];
+    normalizeFreeTimeCategories();
+    openCategoryName = null;
+
+    saveFreeTimeCategories();
+    updateFreeTimeCategorySelect();
+    renderFreeTimeCategories();
+    renderFreeTimeCategoryBlocks();
+  });
+
+  if (addFreeTimeActivityButton) {
+    addFreeTimeActivityButton.addEventListener("click", () => {
+      if (!freeTimeNameInput || !freeTimeCategorySelect) return;
+
+      const name = freeTimeNameInput.value.trim();
+      const duration = freeTimeDurationInput
+        ? freeTimeDurationInput.value.trim()
+        : "";
+      const category = freeTimeCategorySelect.value || "Autre";
+      const difficulty = freeTimeDifficultyInput
+        ? freeTimeDifficultyInput.value.trim()
+        : "";
+
+      if (!name) {
+        freeTimeNameInput.focus();
+        return;
+      }
+
+      freeTimeActivities.push({
+        id: crypto.randomUUID(),
+        name,
+        duration,
+        category,
+        difficulty
+      });
+
+      saveFreeTimeActivities();
+      openCategoryName = category;
+      renderFreeTimeCategoryBlocks();
+
+      freeTimeNameInput.value = "";
+      if (freeTimeDurationInput) freeTimeDurationInput.value = "";
+      if (freeTimeDifficultyInput) freeTimeDifficultyInput.value = "";
+      if (freeTimeFormEl) freeTimeFormEl.classList.add("hidden");
+    });
+  }
+
+  updateFreeTimeCategorySelect();
+  renderFreeTimeCategories();
+  renderFreeTimeCategoryBlocks();
+}
+
+// Ouvrir TEMPS LIBRE
+if (openFreeTimeButton && freeTimePage) {
+  openFreeTimeButton.addEventListener("click", () => {
+    dashboardSections.forEach(section => {
+      section.classList.add("hidden");
+    });
+
+    if (focusPage) focusPage.classList.add("hidden");
+    if (planningPage) planningPage.classList.add("hidden");
+    freeTimePage.classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+  });
+}
+
+// Retour au tableau de bord
+if (backFromFreeTimeButton && freeTimePage) {
+  backFromFreeTimeButton.addEventListener("click", () => {
+    freeTimePage.classList.add("hidden");
+
+    dashboardSections.forEach(section => {
+      section.classList.remove("hidden");
+    });
+
+    window.scrollTo(0, 0);
+  });
+}
+
+// -------------------------
 // LANCEMENT
 // -------------------------
 
 renderActiveSession();
+renderFocusStatistics();
 
 setInterval(updateFocusTimer, 250);
-updateFocusTimer();
-renderFocusStatistics();
+
+// RÃ©initialiser les statistiques FOCUS
+const resetFocusButton = document.querySelector("#reset-focus-button");
+
+if (resetFocusButton) {
+  resetFocusButton.addEventListener("click", () => {
+    const history = JSON.parse(localStorage.getItem("focusHistory")) || [];
+
+    if (history.length === 0) {
+      alert("Aucune statistique Ã  rÃ©initialiser.");
+      return;
+    }
+
+    const confirmed = confirm(
+      "RÃ©initialiser les statistiques FOCUS ? L'ancien historique sera archivÃ©."
+    );
+
+    if (!confirmed) return;
+
+    const archive = JSON.parse(localStorage.getItem("focusHistoryArchive")) || [];
+
+    localStorage.setItem(
+      "focusHistoryArchive",
+      JSON.stringify([...archive, ...history])
+    );
+
+    localStorage.setItem("focusHistory", JSON.stringify([]));
+
+    renderFocusStatistics();
+
+    alert("Statistiques FOCUS rÃ©initialisÃ©es. Ton ancien historique est archivÃ©.");
+  });
+}
+
+if (addActionButton && actionContainer) {
+  addActionButton.addEventListener("click", () => {
+    const input = document.createElement("input");
+    input.type = "text";
+    input.placeholder = "Action Ã  faire...";
+    actionContainer.appendChild(input);
+    input.focus();
+  });
+}
+
+if (backFromPlanningButton) {
+  backFromPlanningButton.addEventListener("click", () => {
+    showTasks();
+    showProgress();
+  });
+}
