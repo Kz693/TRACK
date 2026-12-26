@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,7 +6,7 @@
   <title>TRACK.</title>
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#080808">
 </head>
 
 <body>
@@ -18,97 +17,144 @@
       <h1>TRACK.</h1>
       <p id="current-date"></p>
     </header>
-    
-    
 
-<section id="focus-page" class="hidden">
-  <button id="back-to-dashboard" type="button">
-    ← Retour
+    <!-- PAGE FOCUS -->
+    <section id="focus-page" class="hidden">
+      <button id="back-to-dashboard" type="button">← Retour</button>
+
+      <div class="focus-header">
+        <h2>FOCUS.</h2>
+        <button id="reset-focus-button" type="button">RÉINITIALISER</button>
+      </div>
+
+      <div id="focus-content">
+
+        <div id="active-session"></div>
+
+        <div id="focus-create-area">
+          <button id="add-session-button" type="button">+ Nouvelle session</button>
+
+          <form id="session-form" class="hidden">
+            <input type="text" id="session-subject" placeholder="Matière ou activité...">
+
+            <label for="session-duration">Durée prévue</label>
+            <input type="number" id="session-duration" min="1" max="300" value="45">
+
+            <textarea id="session-description" placeholder="Description ou objectif de la session..."></textarea>
+
+            <div id="session-actions"></div>
+
+            <button id="add-session-action" type="button">+ Ajouter une action</button>
+
+            <button type="submit">Démarrer la session</button>
+          </form>
+        </div>
+
+        <div id="focus-stats"></div>
+
+        <div id="focus-weekly-chart">
+          <h3 class="focus-section-title">ACTIVITÉ HEBDOMADAIRE</h3>
+          <div id="focus-chart-total"></div>
+          <div id="focus-chart-bars"></div>
+          <div id="focus-day-details" class="hidden"></div>
+        </div>
+
+        <div id="focus-statistics">
+          <h3 class="focus-section-title">STATISTIQUES</h3>
+
+          <div class="focus-stat-grid">
+            <div class="focus-stat-card">
+              <p class="focus-stat-value" id="focus-today">0 min</p>
+              <p class="focus-stat-label">Aujourd'hui</p>
+            </div>
+
+            <div class="focus-stat-card">
+              <p class="focus-stat-value" id="focus-week">0 min</p>
+              <p class="focus-stat-label">Cette semaine</p>
+            </div>
+
+            <div class="focus-stat-card">
+              <p class="focus-stat-value" id="focus-average">0 min</p>
+              <p class="focus-stat-label">Moyenne quotidienne</p>
+            </div>
+
+            <div class="focus-stat-card">
+              <p class="focus-stat-value" id="focus-sessions">0</p>
+              <p class="focus-stat-label">Sessions terminées</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE PLANNING -->
+    <section id="planning-page" class="hidden">
+      <button id="back-from-planning" type="button">← Retour</button>
+      <h2>PLANNING.</h2>
+      <div id="planning-days"></div>
+    </section>
+
+    <!-- PAGE TEMPS LIBRE -->
+<section id="free-time-page" class="hidden">
+
+  <button id="back-from-free-time" type="button">← Retour</button>
+
+  <h2>TEMPS LIBRE.</h2>
+
+  <div id="free-time-form">
+
+  <input
+    type="text"
+    id="free-time-name"
+    placeholder="Nom de l'activité"
+  >
+
+  <input
+    type="text"
+    id="free-time-duration"
+    placeholder="Durée (ex : 30 min)"
+  >
+
+  <select id="free-time-category">
+    <option value="Lecture">Lecture</option>
+    <option value="Apprentissage">Apprentissage</option>
+    <option value="Culture générale">Culture générale</option>
+    <option value="Développement personnel">Développement personnel</option>
+    <option value="Créativité">Créativité</option>
+    <option value="Sport">Sport</option>
+    <option value="Organisation">Organisation</option>
+    <option value="Autre">Autre</option>
+  </select>
+
+  <input
+    type="text"
+    id="free-time-difficulty"
+    placeholder="Difficulté (facultatif)"
+  >
+
+  <button id="add-free-time-activity" type="button">
+    + Ajouter
   </button>
 
-  <h2>FOCUS.</h2>
-  <div id="focus-content">
-
-  <div id="active-session"></div>
-
-  <div id="focus-create-area">
-    <button id="add-session-button" type="button">+ Nouvelle session</button>
-
-    <form id="session-form" class="hidden">
-
-      <input
-        type="text"
-        id="session-subject"
-        placeholder="Matière ou activité..."
-      >
-
-      <label for="session-duration">Durée prévue</label>
-      <input
-        type="number"
-        id="session-duration"
-        min="1"
-        max="300"
-        value="45"
-      >
-
-      <textarea
-        id="session-description"
-        placeholder="Description ou objectif de la session..."
-      ></textarea>
-
-      <div id="session-actions"></div>
-
-      <button id="add-session-action" type="button">
-        + Ajouter une action
-      </button>
-
-      <button type="submit">
-        Démarrer la session
-      </button>
-
-    </form>
-  </div>
-
-  <div id="focus-stats"></div>
-  <div id="focus-weekly-chart">
-  <h3 class="focus-section-title">ACTIVITÉ HEBDOMADAIRE</h3>
-  <div id="focus-chart-total"></div>
-<div id="focus-chart-bars"></div>
-<div id="focus-day-details" class="hidden"></div>
-</div>
-  <div id="focus-statistics">
-  <h3 class="focus-section-title">STATISTIQUES</h3>
-
-  <div class="focus-stat-grid">
-    <div class="focus-stat-card">
-      <p class="focus-stat-value" id="focus-today">0 min</p>
-      <p class="focus-stat-label">Aujourd'hui</p>
-    </div>
-
-    <div class="focus-stat-card">
-      <p class="focus-stat-value" id="focus-week">0 min</p>
-      <p class="focus-stat-label">Cette semaine</p>
-    </div>
-
-    <div class="focus-stat-card">
-      <p class="focus-stat-value" id="focus-average">0 min</p>
-      <p class="focus-stat-label">Moyenne quotidienne</p>
-    </div>
-
-    <div class="focus-stat-card">
-      <p class="focus-stat-value" id="focus-sessions">0</p>
-      <p class="focus-stat-label">Sessions terminées</p>
-    </div>
-  </div>
 </div>
 
-</div>
+<div id="free-time-activities"></div>
+
 </section>
-<div class="focus-entry">
-  <button id="open-focus-button" type="button">
-    <span>✦</span> FOCUS
-  </button>
-</div>
+
+    <!-- TABLEAU DE BORD -->
+    <div class="navigation-buttons">
+      <div class="navigation-row">
+        <button id="open-planning-button" type="button">PLANNING</button>
+        <button id="open-focus-button" type="button"><span>✦</span> FOCUS</button>
+      </div>
+
+      <div class="navigation-row navigation-row-bottom">
+        <button id="open-free-time-button" type="button">TEMPS LIBRE</button>
+      </div>
+    </div>
+
     <section class="section" id="tasks-section">
       <h2>TÂCHES</h2>
       <div id="task-content"></div>
@@ -124,25 +170,31 @@
       <div id="habit-content"></div>
     </section>
 
+    <section class="section" id="regularity-section">
+      <h2>RÉGULARITÉ</h2>
+      <div id="regularity-chart"></div>
+    </section>
+
     <section class="section" id="goals-section">
       <h2>OBJECTIFS</h2>
       <div id="goal-content"></div>
     </section>
 
-    <footer>
-      DISCIPLINE OVER MOTIVATION.
-    </footer>
+    <footer>DISCIPLINE OVER MOTIVATION.</footer>
 
   </main>
 
   <script src="script.js"></script>
+
+  <!-- Service worker désactivé pendant le développement
   <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./service-worker.js");
     });
   }
-</script>
+  </script>
+  -->
 
 </body>
 </html>
