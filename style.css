@@ -18,7 +18,7 @@ body {
   padding: 35px 28px;
 }
 
-/* EN-TÊTE */
+/* EN-TÃŠTE */
 
 .app-header {
   text-align: center;
@@ -100,7 +100,7 @@ footer {
 }
 
 /* -------------------------
-   TÂCHES
+   TÃ‚CHES
 ------------------------- */
 
 #task-list {
@@ -243,7 +243,7 @@ input[type="checkbox"] {
 }
 
 .subtask-details[open] summary::before {
-  content: "− ";
+  content: "âˆ’ ";
 }
 
 
@@ -530,33 +530,61 @@ input[type="checkbox"] {
   margin-top: 12px;
   cursor: pointer;
 }
+
+
+/* FORMULAIRE DES SOUS-Ã‰TAPES */
+
+.stage-form {
+  margin-top: 12px;
+}
+
+.stage-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #111;
+  color: #eee;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.stage-input::placeholder {
+  color: #777;
+}
+
+.stage-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.stage-confirm-button,
+.stage-cancel-button {
+  background: #222;
+  color: #ddd;
+  border: 1px solid #444;
+  border-radius: 7px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.stage-confirm-button {
+  background: #222;
+  color: #ddd;
+  border: 1px solid #444;
+}
+
+.stage-cancel-button {
+  background: transparent;
+}
+
 #goal-form.hidden {
   display: none;
 }
 /* BOUTON FOCUS */
 
-.focus-entry {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: -30px;
-  margin-bottom: 30px;
-}
-
-#open-focus-button {
-  background: #171020;
-  color: #c7a6ff;
-  border: 1px solid #925cff;
-  border-radius: 10px;
-  padding: 13px 27px;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  cursor: pointer;
-  box-shadow:
-    0 0 8px #925cff66,
-    inset 0 0 8px #925cff22;
-  transition: 0.2s ease;
-}
 
 #open-focus-button:hover {
   background: #251638;
@@ -590,7 +618,7 @@ input[type="checkbox"] {
   display: none !important;
 }
 /* =========================
-   FOCUS — SESSION ACTIVE
+   FOCUS â€” SESSION ACTIVE
 ========================= */
 
 .active-focus-card {
@@ -1008,7 +1036,7 @@ input[type="checkbox"] {
   text-align: right;
   margin-bottom: 12px;
 }
-/* DÉTAIL D'UNE JOURNÉE */
+/* DÃ‰TAIL D'UNE JOURNÃ‰E */
 
 #focus-day-details {
   margin-top: 15px;
@@ -1139,4 +1167,768 @@ input[type="checkbox"] {
     font-size: 21px;
   }
 
+}
+/* -------------------------
+   NAVIGATION BUTTONS
+------------------------- */
+
+.navigation-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: -30px;
+  margin-bottom: 30px;
+}
+
+.navigation-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.navigation-row button {
+  flex: 1;
+  max-width: 220px;
+  padding: 14px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#open-planning-button {
+  background: #101b29;
+  color: #8fc5ff;
+  border: 1px solid #438bd1;
+  box-shadow: 0 0 8px #438bd166;
+}
+
+#open-focus-button {
+  background: #171020;
+  color: #c7a6ff;
+  border: 1px solid #925cff;
+  box-shadow: 0 0 8px #925cff66;
+}
+
+#open-free-time-button {
+  background: #102019;
+  color: #91e0b0;
+  border: 1px solid #42a66a;
+  box-shadow: 0 0 8px #42a66a66;
+}
+
+#open-planning-button:hover {
+  background: #192b40;
+  box-shadow: 0 0 12px #438bd1;
+}
+
+#open-focus-button:hover {
+  background: #251638;
+  box-shadow: 0 0 12px #925cff;
+}
+
+#open-free-time-button:hover {
+  background: #193526;
+  box-shadow: 0 0 12px #42a66a;
+}
+
+.navigation-row-bottom {
+  justify-content: center;
+}
+
+.navigation-row-bottom button {
+  flex: none;
+  width: 220px;
+}
+.focus-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.focus-header h2 {
+  margin: 0;
+}
+
+#reset-focus-button {
+  background: transparent;
+  color: #a78bfa;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: 0.2s ease;
+}
+
+#reset-focus-button:hover {
+  opacity: 1;
+  border-color: #a78bfa;
+  box-shadow: 0 0 9px rgba(139, 92, 246, 0.25);
+}
+
+/* -------------------------
+   PLANNING
+------------------------- */
+
+#planning-page {
+  padding-top: 10px;
+}
+
+#planning-page h2 {
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin: 20px 0;
+  color: #e5e5e5;
+}
+
+.planning-week-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0 25px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(96, 165, 250, 0.2);
+  border-bottom: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+.planning-week-navigation span {
+  color: #dbeafe;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.planning-week-navigation button {
+  background: transparent;
+  color: #60a5fa;
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.planning-day {
+  padding: 16px 0;
+  border-bottom: 1px solid #252525;
+}
+
+.planning-day h3 {
+  color: #93c5fd;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  margin: 0 0 13px;
+}
+
+.planning-task-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 0;
+  color: #e5e5e5;
+}
+
+.planning-task-item input[type="checkbox"] {
+  accent-color: #60a5fa;
+  cursor: pointer;
+}
+
+.planning-task-item span {
+  flex: 1;
+  font-size: 14px;
+}
+
+.planning-delete-button {
+  background: transparent;
+  color: #777;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 2px 8px;
+}
+
+.planning-delete-button:hover {
+  color: #f87171;
+}
+
+.planning-add-button {
+  background: transparent;
+  color: #60a5fa;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 6px;
+  padding: 7px 11px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planning-add-button:hover {
+  border-color: #60a5fa;
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.2);
+}
+
+.planning-task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.planning-task-form input {
+  flex: 1;
+  min-width: 150px;
+  background: #171717;
+  color: #eee;
+  border: 1px solid #383838;
+  border-radius: 6px;
+  padding: 10px;
+  outline: none;
+}
+
+.planning-task-form input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.15);
+}
+
+.planning-task-form button {
+  background: #171717;
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* DÃ‰TAILS D'UNE JOURNÃ‰E */
+.day-details {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #292929;
+}
+
+.day-details h3 { font-size: 14px; margin-bottom: 6px; }
+.day-details p { color: #777; font-size: 12px; margin-bottom: 10px; }
+
+.day-task {
+  display: flex;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 13px;
+}
+
+.task-done { color: #a56aff; }
+.task-pending { color: #777; }
+
+/* SUPPRIMER UNE Ã‰TAPE */
+.delete-stage {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: #777;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+
+/* =========================
+   TRACK â€” TEMPS LIBRE
+========================= */
+
+/* Champs du formulaire */
+
+#free-time-name,
+#free-time-duration,
+#free-time-category,
+#free-time-difficulty {
+  width: 100%;
+  background: #111;
+  color: #eee;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+#free-time-name:focus,
+#free-time-duration:focus,
+#free-time-category:focus,
+#free-time-difficulty:focus {
+  border-color: #42a66a;
+  box-shadow: 0 0 8px #42a66a33;
+}
+
+#free-time-category option {
+  background: #151515;
+  color: #eee;
+}
+
+/* Bouton d'ajout */
+
+#add-free-time-activity {
+  background: #102019;
+  color: #91e0b0;
+  border: 1px solid #42a66a;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#add-free-time-activity:hover {
+  background: #193526;
+  box-shadow: 0 0 10px #42a66a66;
+}
+
+/* Liste des activitÃ©s */
+
+#free-time-activities {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* =========================
+   PLANNING â€” RETOUR BLEU NÃ‰ON
+========================= */
+
+#back-from-planning {
+  background: #101b29;
+  color: #8fc5ff;
+  border: 1px solid #438bd1;
+  border-radius: 9px;
+  padding: 11px 20px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 8px #438bd144;
+  margin-bottom: 30px;
+  transition: 0.2s ease;
+}
+
+#back-from-planning:hover {
+  background: #192b40;
+  border-color: #60a5fa;
+  box-shadow: 0 0 12px #438bd1aa;
+}
+
+
+/* TEMPS LIBRE â€” BOUTON RETOUR VERT NÃ‰ON */
+
+#back-from-free-time {
+  background: #102019;
+  color: #91e0b0;
+  border: 1px solid #42a66a;
+  border-radius: 9px;
+  padding: 11px 20px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 8px #42a66a44;
+  margin-bottom: 30px;
+  transition: 0.2s ease;
+}
+
+#back-from-free-time:hover {
+  background: #193526;
+  border-color: #55d98a;
+  box-shadow: 0 0 12px #42a66aaa;
+}
+
+/* -------------------------
+   TEMPS LIBRE â€” VERT NÃ‰ON & SANS BLANC
+------------------------- */
+
+#free-time-page {
+  background: #080808;
+  color: #e6f7ed;
+}
+
+#free-time-page h2 {
+  color: #7ef2ad;
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin: 18px 0 22px;
+}
+
+#toggle-create-activity-button {
+  display: block;
+  width: 100%;
+  background: #102019;
+  color: #7ef2ad;
+  border: 1px solid #42a66a;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-bottom: 18px;
+  box-shadow: 0 0 8px rgba(66, 166, 106, 0.25);
+  transition: 0.2s ease;
+}
+
+#toggle-create-activity-button:hover {
+  background: #173024;
+  border-color: #55d98a;
+  box-shadow: 0 0 12px rgba(85, 217, 138, 0.45);
+}
+
+#free-time-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #121614;
+  border: 1px solid #284735;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 22px;
+}
+
+#free-time-form.hidden {
+  display: none;
+}
+
+#free-time-name,
+#free-time-duration,
+#free-time-category,
+#free-time-difficulty,
+#new-free-time-category {
+  width: 100%;
+  background: #0c0f0d;
+  color: #91e0b0;
+  border: 1px solid #2d523c;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+#free-time-name::placeholder,
+#free-time-duration::placeholder,
+#free-time-difficulty::placeholder,
+#new-free-time-category::placeholder {
+  color: #557a64;
+}
+
+#free-time-name:focus,
+#free-time-duration:focus,
+#free-time-category:focus,
+#free-time-difficulty:focus,
+#new-free-time-category:focus {
+  border-color: #55d98a;
+  box-shadow: 0 0 8px rgba(85, 217, 138, 0.3);
+}
+
+#free-time-category option {
+  background: #0c0f0d;
+  color: #7ef2ad;
+}
+
+#add-free-time-activity,
+#free-time-category-form button[type="submit"] {
+  background: #102019;
+  color: #7ef2ad;
+  border: 1px solid #42a66a;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#add-free-time-activity:hover,
+#free-time-category-form button[type="submit"]:hover {
+  background: #193526;
+  border-color: #55d98a;
+  box-shadow: 0 0 10px rgba(85, 217, 138, 0.4);
+}
+
+/* Grandes catÃ©gories vert nÃ©on cliquables */
+
+#free-time-categories-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.free-time-category-block {
+  background: #111513;
+  border: 1px solid #264232;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.free-time-category-block.is-open {
+  border-color: #42a66a;
+  box-shadow: 0 0 12px rgba(66, 166, 106, 0.22);
+}
+
+.free-time-category-trigger {
+  width: 100%;
+  background: #101c16;
+  color: #7ef2ad;
+  border: none;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.2s ease;
+}
+
+.free-time-category-trigger:hover {
+  background: #15261e;
+}
+
+.free-time-category-name {
+  color: #7ef2ad;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.free-time-category-count {
+  color: #55d98a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.free-time-category-panel {
+  padding: 8px 18px 16px;
+  border-top: 1px solid #1f3629;
+  background: #0d110f;
+}
+
+.free-time-activity-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #1c2e24;
+}
+
+.free-time-activity-row:last-child {
+  border-bottom: none;
+}
+
+.free-time-activity-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.free-time-activity-title {
+  color: #d8f8e5;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.free-time-activity-meta {
+  color: #69b889;
+  font-size: 12px;
+}
+
+.free-time-activity-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.free-time-to-task-button {
+  background: #102019;
+  color: #7ef2ad;
+  border: 1px solid #42a66a;
+  border-radius: 7px;
+  padding: 7px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.free-time-to-task-button:hover {
+  background: #193526;
+  border-color: #55d98a;
+}
+
+.free-time-edit-button {
+  background: #102019;
+  color: #7ef2ad;
+  border: 1px solid #42a66a;
+  border-radius: 7px;
+  padding: 7px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(66, 166, 106, 0.25);
+  transition: 0.2s ease;
+}
+
+.free-time-edit-button:hover {
+  background: #193526;
+  border-color: #55d98a;
+  box-shadow: 0 0 10px rgba(85, 217, 138, 0.4);
+}
+
+.free-time-delete-button {
+  background: #1a1012;
+  color: #7ef2ad;
+  border: 1px solid #3c664d;
+  border-radius: 7px;
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.free-time-delete-button:hover {
+  background: #261418;
+  border-color: #55d98a;
+}
+
+.free-time-empty {
+  color: #5c8a6f;
+  font-size: 13px;
+  padding: 10px 0;
+}
+
+/* Barre Modifier + RÃ©initialiser sous les catÃ©gories */
+
+#free-time-category-actions-bar {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#edit-free-time-mode-button,
+#reset-free-time-categories {
+  flex: 1;
+  background: #102019;
+  color: #7ef2ad;
+  border: 1px solid #42a66a;
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#edit-free-time-mode-button:hover,
+#reset-free-time-categories:hover,
+#edit-free-time-mode-button.is-active {
+  background: #193526;
+  border-color: #55d98a;
+  box-shadow: 0 0 10px rgba(85, 217, 138, 0.35);
+}
+
+/* Panneau Modifier les catÃ©gories */
+
+#free-time-category-manager {
+  margin-top: 18px;
+  background: #111513;
+  border: 1px solid #2b4d39;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+#free-time-category-manager.hidden {
+  display: none;
+}
+
+#free-time-category-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+#free-time-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.free-time-category-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #0c0f0d;
+  border: 1px solid #20382a;
+  border-radius: 8px;
+}
+
+.free-time-category-row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.free-time-category-row-actions button {
+  background: #102019;
+  color: #7ef2ad;
+  border: 1px solid #42a66a;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.free-time-category-row-actions button:hover {
+  background: #193526;
+  border-color: #55d98a;
+}
+
+/* Aucun fond blanc sur les Ã©lÃ©ments de TEMPS LIBRE */
+
+#free-time-page input,
+#free-time-page select,
+#free-time-page textarea,
+#free-time-page button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (max-width: 600px) {
+  #free-time-category-actions-bar,
+  #free-time-category-form {
+    flex-direction: column;
+  }
+
+  .free-time-activity-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
